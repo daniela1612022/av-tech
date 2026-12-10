@@ -8,12 +8,17 @@ export const site = {
   description:
     "Firma boutique de consultoría contable, fiscal, financiera y operativa. Revisoría fiscal, auditoría, outsourcing contable NIIF, saneamiento financiero y transformación de procesos para empresas, emprendedores y entidades financieras en Colombia.",
   url: "https://mlconsultores.co",
-  location: "Colombia",
-  seoTitle: "ML Global Consultores | Consultoría contable, revisoría fiscal y asesoría tributaria en Colombia",
+  location: "Bogotá, Colombia",
+  seoTitle: "ML Global Consultores | Consultoría contable, revisoría fiscal y asesoría tributaria en Bogotá",
   seoDescription:
-    "Firma de consultoría contable y financiera en Colombia: revisoría fiscal, auditoría, outsourcing contable NIIF, asesoría tributaria ante la DIAN y saneamiento financiero. Agende un Diagnóstico Flash.",
+    "Firma de consultoría contable y financiera en Bogotá, con atención en todo Colombia y el exterior: revisoría fiscal, auditoría, outsourcing contable NIIF, asesoría tributaria ante la DIAN y saneamiento financiero. Agende un Diagnóstico Flash.",
   keywords: [
+    "consultoría contable Bogotá",
     "consultoría contable Colombia",
+    "revisor fiscal Bogotá",
+    "contador en Bogotá",
+    "firma contable en Bogotá",
+    "asesoría tributaria Bogotá",
     "firma de contadores",
     "revisoría fiscal",
     "auditoría externa",
@@ -384,6 +389,12 @@ export const faqs: FaqItem[] = [
       "Porque permite obtener resultados rápidos y medibles: cada proyecto se divide en sprints cortos con avances verificables, en lugar de un único informe al cierre.",
     keywords: ["scrum", "agil", "ágil", "agiles", "ágiles", "sprint", "sprints", "metodologia", "metodología", "tiempo", "tarda", "duracion", "duración"],
   },
+  {
+    question: "¿Atienden fuera de Bogotá?",
+    answer:
+      "Sí. Atendemos de forma presencial en Bogotá y de manera virtual a clientes en todo Colombia y en el exterior, incluidas empresas extranjeras con operaciones u obligaciones tributarias en el país.",
+    keywords: ["bogota", "bogotá", "ciudad", "ciudades", "fuera", "virtual", "presencial", "exterior", "internacional", "extranjero", "oficina", "donde", "dónde", "ubicacion", "ubicación"],
+  },
 ];
 
 // Datos del responsable para las políticas legales (Ley 1581 de 2012).
@@ -392,7 +403,8 @@ export const company = {
   legalName: "ML Global Consultores S.A.S.",
   nit: "",
   address: "",
-  city: "Colombia",
+  city: "Bogotá D.C., Colombia",
+  coverage: "Presencial en Bogotá · Virtual en todo Colombia y el exterior",
   phone: "+57 313 286 7046",
   privacyEmail: "servicioalcliente@mlconsultores.co",
   policiesUpdated: "10 de diciembre de 2026",

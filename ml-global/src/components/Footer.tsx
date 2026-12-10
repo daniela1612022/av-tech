@@ -144,6 +144,7 @@ export function Footer() {
             )}
             {company.address && <li>{company.address}</li>}
             <li>{company.city}</li>
+            <li className="text-xs text-white/55">{company.coverage}</li>
           </ul>
         </div>
       </div>

@@ -840,7 +840,18 @@ export function Contact() {
             intro="Cuéntenos su situación actual: obligaciones tributarias pendientes, procesos poco eficientes o pasivos que requieren reestructuración. Le responderemos con una propuesta de siguiente paso."
           />
 
-          <div data-reveal className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul data-reveal className="mt-6 flex flex-wrap gap-2 text-sm">
+            {["Presencial en Bogotá", "Virtual en todo Colombia", "Clientes internacionales"].map((c) => (
+              <li
+                key={c}
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1.5 font-medium text-fg ring-1 ring-accent/25"
+              >
+                <CheckIcon className="size-3.5 text-accent" /> {c}
+              </li>
+            ))}
+          </ul>
+
+          <div data-reveal className="mt-6 grid gap-3 sm:grid-cols-2">
             <OpenBookingButton className="btn btn-gold px-5 py-3.5">
               Agendar asesoría <ArrowIcon className="btn-arrow size-4" />
             </OpenBookingButton>

@@ -215,7 +215,7 @@ export function ResponsibleParty() {
         </li>
       )}
       <li>
-        <strong>País:</strong> {company.city}
+        <strong>Ciudad:</strong> {company.city}
       </li>
       <li>
         <strong>Correo electrónico:</strong>{" "}

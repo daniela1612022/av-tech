@@ -18,10 +18,15 @@ export function StructuredData() {
     ...(company.nit ? { taxID: company.nit } : {}),
     address: {
       "@type": "PostalAddress",
+      addressLocality: "Bogotá",
+      addressRegion: "Bogotá D.C.",
       addressCountry: "CO",
       ...(company.address ? { streetAddress: company.address } : {}),
     },
-    areaServed: { "@type": "Country", name: "Colombia" },
+    areaServed: [
+      { "@type": "City", name: "Bogotá" },
+      { "@type": "Country", name: "Colombia" },
+    ],
     knowsLanguage: "es",
     priceRange: "$$",
     founder: founders.map((f) => ({
