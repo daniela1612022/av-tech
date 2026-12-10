@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // lista para subir a cualquier hosting (Hostinger compartido incluido).
   output: "export",
   trailingSlash: true,
+  // La exportación estática no tiene servidor de imágenes.
+  images: { unoptimized: true },
   // Esta app vive dentro del repo de AV-Tech: su raíz es esta carpeta.
   turbopack: { root: path.join(__dirname) },
 };

@@ -1,8 +1,9 @@
+import Image from "next/image";
 import {
   commitments,
+  contact,
   engagementModel,
   founders,
-  generalObjective,
   mission,
   pillars,
   serviceGroups,
@@ -10,12 +11,20 @@ import {
   valueProposition,
   values,
   vision,
+  whatWeTransform,
+  whoWeAre,
 } from "@/content/site";
 import { SectionHeading } from "./SectionHeading";
 import { ContactForm } from "./ContactForm";
 import { Logo } from "./Logo";
 
-function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function Container({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <div className={`mx-auto max-w-6xl px-6 ${className}`}>{children}</div>;
 }
 
@@ -73,27 +82,42 @@ export function About() {
   return (
     <section id="nosotras" className="bg-navy py-24 text-paper md:py-32">
       <Container>
-        <SectionHeading
-          light
-          kicker="Quiénes somos"
-          title="Una firma boutique para pymes, emprendedores y personas"
-        />
+        <div className="grid gap-14 md:grid-cols-2 md:items-center">
+          <div>
+            <SectionHeading
+              light
+              kicker="Quiénes somos"
+              title="Dos hermanas, 21 años de experiencia"
+            />
+            <p className="mt-6 text-lg leading-relaxed text-paper/85">{whoWeAre}</p>
+          </div>
+          <Image
+            src="/img/socias.webp"
+            alt="Marisol y Luz Ángela Rodríguez, socias fundadoras de ML Global Consultores"
+            width={1038}
+            height={678}
+            className="w-full rounded-xl object-cover"
+          />
+        </div>
+
+        <div className="mt-20 border-t border-paper/15 pt-14">
+          <h3 className="text-xs uppercase tracking-[0.24em] text-brass-soft">
+            ¿Qué transformamos?
+          </h3>
+          <p className="mt-6 max-w-4xl font-serif text-2xl leading-snug text-paper md:text-3xl">
+            {whatWeTransform}
+          </p>
+        </div>
+
         <div className="mt-16 grid gap-px overflow-hidden rounded-xl bg-paper/10 md:grid-cols-2">
           <article className="bg-navy p-8 md:p-10">
             <h3 className="text-xs uppercase tracking-[0.24em] text-brass-soft">Misión</h3>
-            <p className="mt-5 text-lg leading-relaxed text-paper/85">{mission}</p>
+            <p className="mt-5 leading-relaxed text-paper/80">{mission}</p>
           </article>
           <article className="bg-navy p-8 md:p-10">
             <h3 className="text-xs uppercase tracking-[0.24em] text-brass-soft">Visión 2029</h3>
-            <p className="mt-5 text-lg leading-relaxed text-paper/85">{vision}</p>
+            <p className="mt-5 leading-relaxed text-paper/80">{vision}</p>
           </article>
-        </div>
-        <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr] md:items-center">
-          <p className="font-serif text-6xl text-brass-soft md:text-7xl">+200</p>
-          <p className="text-lg leading-relaxed text-paper/80">
-            empresas y personas saneadas financieramente es la meta que nos trazamos para 2029.
-            Nuestro objetivo: {generalObjective.charAt(0).toLowerCase() + generalObjective.slice(1)}
-          </p>
         </div>
       </Container>
     </section>
@@ -105,8 +129,8 @@ export function Services() {
     <section id="servicios" className="py-24 md:py-32">
       <Container>
         <SectionHeading
-          kicker="Portafolio de servicios"
-          title="Del libro contable a la operación completa"
+          kicker="Nuestros servicios"
+          title="Tres pilares, del libro contable a la operación completa"
           intro="Empezamos donde está el problema: cifras atrasadas, procesos que cuestan plata o deudas que no dejan crecer."
         />
         <div className="mt-16 space-y-6">
@@ -143,8 +167,8 @@ export function Pillars() {
     <section id="empresas" className="bg-paper-deep py-24 md:py-32">
       <Container>
         <SectionHeading
-          kicker="Consultoría para empresas y entidades financieras"
-          title="Cuatro pilares para quien decide en la compañía"
+          kicker="Línea especializada"
+          title="Para entidades financieras y operaciones de alto volumen"
           intro="Experiencia en banca, medios de pago y operaciones de alto volumen, organizada según el área que tiene el problema."
         />
         <div className="mt-16 grid gap-6 md:grid-cols-2">
@@ -159,7 +183,10 @@ export function Pillars() {
               <h3 className="mt-6 font-serif text-2xl">{pillar.title}</h3>
               <ul className="mt-6 space-y-3">
                 {pillar.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-[0.95rem] leading-relaxed text-ink-soft">
+                  <li
+                    key={item}
+                    className="flex gap-3 text-[0.95rem] leading-relaxed text-ink-soft"
+                  >
                     <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-brass" />
                     {item}
                   </li>
@@ -233,31 +260,40 @@ export function Founders() {
         <SectionHeading
           kicker="Nuestras fundadoras"
           title="Dos socias, dos especialidades, un mismo estándar"
-          intro="La parte técnica contable y la transformación operativa y financiera, cada una con una líder responsable."
+          intro="La parte técnica contable y fiscal, y la gestión corporativa y financiera, cada una con una directora responsable."
         />
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           {founders.map((founder) => (
-            <article key={founder.name} className="rounded-xl border border-ink/10 bg-white/50 p-8 md:p-10">
-              <div className="flex items-center gap-5">
-                <span
-                  aria-hidden
-                  className="grid size-16 shrink-0 place-items-center rounded-full bg-navy font-serif text-xl text-brass-soft"
+            <article
+              key={founder.name}
+              className="grid overflow-hidden rounded-xl border border-ink/10 bg-white/50 sm:grid-cols-[2fr_3fr]"
+            >
+              <Image
+                src={founder.photo}
+                alt={`${founder.name}, ${founder.profession}`}
+                width={220}
+                height={580}
+                className="aspect-[4/5] h-full w-full object-cover object-top sm:aspect-auto"
+              />
+              <div className="flex flex-col p-7 md:p-8">
+                <h3 className="font-serif text-2xl leading-tight">{founder.name}</h3>
+                <p className="mt-2 text-sm font-medium text-brass">{founder.profession}</p>
+                <p className="mt-1 text-sm text-ink-soft">{founder.role}</p>
+                <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">{founder.focus}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {founder.areas.map((area) => (
+                    <li key={area} className="rounded-full border border-ink/15 px-3 py-1 text-xs">
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={`mailto:${founder.email}`}
+                  className="mt-6 text-sm text-ink underline decoration-brass underline-offset-4 hover:decoration-ink"
                 >
-                  {founder.initials}
-                </span>
-                <div>
-                  <h3 className="font-serif text-2xl">{founder.name}</h3>
-                  <p className="mt-1 text-sm text-brass">{founder.role}</p>
-                </div>
+                  {founder.email}
+                </a>
               </div>
-              <p className="mt-7 leading-relaxed text-ink-soft">{founder.focus}</p>
-              <ul className="mt-7 flex flex-wrap gap-2">
-                {founder.areas.map((area) => (
-                  <li key={area} className="rounded-full border border-ink/15 px-3 py-1 text-sm">
-                    {area}
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
@@ -270,11 +306,25 @@ export function Contact() {
   return (
     <section id="contacto" className="bg-paper-deep py-24 md:py-32">
       <Container className="grid gap-14 md:grid-cols-2">
-        <SectionHeading
-          kicker="Contacto"
-          title="Empieza con un diagnóstico"
-          intro="Cuéntanos qué te preocupa: impuestos atrasados, una operación que no rinde o deudas que pesan. Te respondemos con el siguiente paso concreto."
-        />
+        <div>
+          <SectionHeading
+            kicker="Contacto"
+            title="Empieza con un diagnóstico"
+            intro="Cuéntanos qué te preocupa: impuestos atrasados, una operación que no rinde o deudas que pesan. Te respondemos con el siguiente paso concreto."
+          />
+          <dl className="mt-10 space-y-4">
+            {contact.directory.map((entry) => (
+              <div key={entry.email}>
+                <dt className="text-xs uppercase tracking-[0.2em] text-brass">{entry.label}</dt>
+                <dd className="mt-1">
+                  <a href={`mailto:${entry.email}`} className="hover:underline">
+                    {entry.email}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <ContactForm />
       </Container>
     </section>
@@ -285,7 +335,7 @@ export function Footer() {
   return (
     <footer className="bg-navy py-14 text-paper/70">
       <Container className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <Logo light />
+        <Logo className="h-12 w-auto" />
         <p className="text-sm">
           © {new Date().getFullYear()} {site.legalName} · {site.location}
         </p>

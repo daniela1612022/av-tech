@@ -4,20 +4,24 @@
 export const site = {
   name: "ML Global Consultores",
   legalName: "ML Global Consultores SAS",
-  tagline: "Consultoría contable, financiera y operativa",
+  tagline: "Con nuestro talento, transformamos empresas",
   description:
     "Firma boutique de consultoría contable, financiera y operativa para emprendedores, pymes y personas naturales en Colombia. Revisoría fiscal, auditoría, outsourcing contable, saneamiento de finanzas y transformación de procesos con metodologías ágiles.",
-  url: "https://mlglobalconsultores.com",
+  url: "https://mlconsultores.co",
   location: "Colombia",
 } as const;
 
-// PENDIENTE: completar antes de publicar. Mientras estén vacíos, el botón
-// correspondiente no se muestra en la sección de contacto.
+// El formulario envía por WhatsApp si hay número; si no, por correo a `email`.
 export const contact = {
-  email: "", // p. ej. "contacto@mlglobalconsultores.com"
-  whatsapp: "", // solo dígitos con indicativo, p. ej. "573001234567"
+  email: "servicioalcliente@mlconsultores.co",
+  whatsapp: "", // PENDIENTE: solo dígitos con indicativo, p. ej. "573001234567"
   whatsappDisplay: "", // p. ej. "+57 300 123 4567"
-  linkedin: "",
+  linkedin: "", // PENDIENTE: URL de la página de empresa en LinkedIn
+  directory: [
+    { label: "Servicio al cliente", email: "servicioalcliente@mlconsultores.co" },
+    { label: "Facturación", email: "facturacion@mlconsultores.co" },
+    { label: "Administración", email: "admin@mlconsultores.co" },
+  ],
 };
 
 export function whatsappLink(message: string) {
@@ -33,9 +37,9 @@ export const navLinks = [
 ] as const;
 
 export const valueProposition = {
-  kicker: "No somos solo contadoras",
-  title: "Somos la socia que te organiza la casa por dentro.",
-  body: "Te ponemos al día con la DIAN, te ordenamos la operación que te está costando plata y te enseñamos a manejar tus deudas para que puedas crecer.",
+  kicker: "ML Global Consultores S.A.S",
+  title: "Con nuestro talento, transformamos empresas.",
+  body: "No somos solo contadoras: somos la socia que te organiza la casa por dentro. Te ponemos al día con la DIAN, te ordenamos la operación que te está costando plata y te enseñamos a manejar tus deudas para que puedas crecer.",
   promises: [
     {
       title: "Al día con la DIAN",
@@ -51,6 +55,12 @@ export const valueProposition = {
     },
   ],
 };
+
+export const whoWeAre =
+  "Somos Marisol y Luz Ángela Rodríguez, hermanas, con 21 años de experiencia en banca y sector real. Hemos auditado, saneado y ordenado operaciones que hoy facturan miles de millones. ML Global nace para transformar las empresas.";
+
+export const whatWeTransform =
+  "Transformamos todo tipo de compañías que han avanzado sin estructura. Resolvemos la falta de control en sus procesos contables, operativos y de talento humano, que les hace perder dinero, tiempo y oportunidades. Implementamos reingeniería contable, digitalización de procesos y gestión efectiva de colaboradores para lograr eficiencia, cumplimiento y mejora continua.";
 
 export const mission =
   "Brindamos soluciones integrales en consultoría contable, financiera y operativa, que permiten a emprendedores, pymes y personas naturales organizar sus finanzas, cumplir con la normativa y transformar sus procesos con metodologías ágiles. Garantizamos transparencia, cumplimiento legal y decisiones financieras inteligentes para el crecimiento sostenible de nuestros clientes.";
@@ -71,66 +81,62 @@ export type ServiceGroup = {
 
 export const serviceGroups: ServiceGroup[] = [
   {
-    id: "contables",
-    label: "A",
-    title: "Servicios contables y financieros",
+    id: "reingenieria",
+    label: "1",
+    title: "Reingeniería contable y fiscal",
     intro: "La base: cuentas claras, firmadas y en regla.",
     items: [
       {
-        name: "Revisoría fiscal",
-        text: "Dictamen y control permanente con rigor técnico y firma responsable.",
-      },
-      {
-        name: "Auditorías internas y externas",
-        text: "Revisión independiente de cifras, controles y cumplimiento.",
-      },
-      {
-        name: "Outsourcing contable completo",
-        text: "Llevamos tu contabilidad, impuestos y reportes de principio a fin.",
-      },
-      {
-        name: "Saneamiento y organización de finanzas",
+        name: "Saneamiento y organización financiera",
         text: "Ponemos al día lo atrasado y dejamos un orden que se sostiene.",
       },
       {
-        name: "Cesión de activos",
-        text: "Acompañamiento contable y financiero en la transferencia de activos.",
+        name: "Outsourcing contable con estándar NIIF",
+        text: "Llevamos tu contabilidad, impuestos y reportes bajo normas internacionales.",
+      },
+      {
+        name: "Revisoría fiscal y auditoría interna y externa",
+        text: "Control independiente de cifras y cumplimiento, con firma responsable.",
       },
     ],
   },
   {
-    id: "consultoria",
-    label: "B",
-    title: "Consultoría integral",
+    id: "operativa",
+    label: "2",
+    title: "Dirección operativa y eficiencia",
     intro: "Mirar la operación completa, no solo los libros.",
     items: [
       {
-        name: "Diagnóstico y estudios iniciales de empresa",
-        text: "Una fotografía honesta de cómo está tu negocio hoy y qué priorizar.",
-      },
-      {
-        name: "Verificación y rediseño de procesos operativos",
+        name: "Diagnóstico y rediseño de procesos operativos",
         text: "Detectamos reprocesos y fugas de dinero y rediseñamos el flujo.",
       },
       {
-        name: "Metodologías ágiles para gestión de proyectos",
-        text: "Implementamos Scrum en tu equipo para entregar por ciclos cortos y medibles.",
+        name: "Implementación de metodologías ágiles",
+        text: "Scrum en tu equipo para entregar por ciclos cortos y medibles.",
+      },
+      {
+        name: "Digitalización y control de facturación",
+        text: "Facturación electrónica ordenada, trazable y conciliada.",
       },
     ],
   },
   {
-    id: "asesorias",
-    label: "C",
-    title: "Asesorías especializadas",
-    intro: "Para personas y dueños de negocio que quieren respirar.",
+    id: "blindaje",
+    label: "3",
+    title: "Blindaje y crecimiento",
+    intro: "Proteger lo construido y preparar el siguiente paso.",
     items: [
       {
-        name: "Asesoría financiera personal",
-        text: "Presupuesto, flujo de caja y decisiones de dinero con criterio profesional.",
+        name: "Detección de fraude interno y externo",
+        text: "Controles y análisis para encontrar y cerrar las fugas.",
       },
       {
-        name: "Estrategia para créditos y deudas",
-        text: "Un plan para sanear, renegociar y priorizar obligaciones financieras.",
+        name: "Saneamiento de créditos y cesión de activos",
+        text: "Una estrategia para ordenar obligaciones y transferir activos con respaldo.",
+      },
+      {
+        name: "Asesoría de créditos, deudas y gestión de talento",
+        text: "Decisiones de financiación y un equipo bien gestionado para crecer.",
       },
     ],
   },
@@ -257,37 +263,33 @@ export const values = [
 
 export type Founder = {
   name: string;
-  initials: string;
+  profession: string;
   role: string;
+  photo: string;
   focus: string;
   areas: string[];
+  email: string;
 };
 
 export const founders: Founder[] = [
   {
-    name: "Marisol Rodríguez",
-    initials: "MR",
-    role: "Socia fundadora · Líder técnica contable y de revisoría fiscal",
+    name: "Marisol Rodríguez Cristancho",
+    profession: "Contadora Pública",
+    role: "Directora de Consultoría Fiscal Internacional y Aseguramiento",
+    photo: "/img/marisol.webp",
     focus:
-      "Responde por la calidad técnica de todo lo que firma la firma: contabilidad, impuestos, revisoría fiscal y auditoría. Su trabajo es que cada cliente esté al día y sin sanciones.",
-    areas: [
-      "Revisoría fiscal",
-      "Auditoría interna y externa",
-      "Outsourcing contable",
-      "Cumplimiento DIAN y JCC",
-    ],
+      "Responde por la calidad técnica de todo lo que firma la firma: contabilidad bajo NIIF, impuestos, revisoría fiscal y auditoría. Su trabajo es que cada cliente esté al día y sin sanciones.",
+    areas: ["Revisoría fiscal", "Auditoría", "NIIF", "Cumplimiento DIAN y JCC"],
+    email: "m.rodriguez@mlconsultores.co",
   },
   {
-    name: "Luz Ángela Rodríguez",
-    initials: "LR",
-    role: "Socia fundadora · Líder de transformación, procesos y finanzas",
+    name: "Luz Ángela Rodríguez C.",
+    profession: "Administradora Financiera",
+    role: "Directora de Gestión Corporativa y Desarrollo de Negocios",
+    photo: "/img/luz-angela.webp",
     focus:
-      "Lidera la consultoría operativa y financiera: diagnósticos, rediseño de procesos, medios de pago y saneamiento de deudas, con proyectos gestionados por sprints.",
-    areas: [
-      "Transformación operativa",
-      "Medios de pago y core bancario",
-      "Estrategia financiera",
-      "Metodologías ágiles",
-    ],
+      "Lidera la transformación operativa y financiera: diagnósticos, rediseño de procesos, medios de pago, créditos y desarrollo de negocios, con proyectos gestionados por sprints.",
+    areas: ["Procesos y eficiencia", "Medios de pago", "Créditos y deudas", "Metodologías ágiles"],
+    email: "l.rodriguez@mlconsultores.co",
   },
 ];
