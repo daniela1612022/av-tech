@@ -127,7 +127,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/40 to-navy/50" />
       <DarkFx />
 
-      <Container className="grid w-full items-center gap-10 pb-14 pt-24 sm:gap-14 sm:pb-20 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
+      <Container className="grid w-full items-center gap-7 pb-14 pt-24 sm:gap-14 sm:pb-20 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
         <div className="max-w-2xl">
           <p className="rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-brass-soft ring-1 ring-white/15 backdrop-blur sm:px-3.5 sm:text-xs sm:tracking-[0.16em]">
             <span className="size-1.5 animate-pulse rounded-full bg-brass-soft" />
@@ -162,7 +162,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="px-2 pt-4 sm:px-8 sm:pt-0 lg:px-0">
+        <div className="order-first sm:order-none sm:px-8 sm:pt-4 lg:px-0 lg:pt-0">
           <HeroVisual />
         </div>
       </Container>
