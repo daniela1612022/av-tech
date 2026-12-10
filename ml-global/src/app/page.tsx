@@ -1,14 +1,18 @@
+import { Assistant } from "@/components/Assistant";
 import { Header } from "@/components/Header";
+import { RevealObserver } from "@/components/RevealObserver";
 import {
   About,
   Contact,
+  Faq,
+  FinalCta,
   Footer,
-  Founders,
   Hero,
   Method,
-  Pillars,
   Services,
-  Values,
+  Specialized,
+  Stats,
+  Transform,
 } from "@/components/Sections";
 
 export default function Home() {
@@ -17,15 +21,19 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <About />
+        <Stats />
         <Services />
-        <Pillars />
+        <Transform />
         <Method />
-        <Values />
-        <Founders />
+        <Specialized />
+        <About />
+        <Faq />
+        <FinalCta />
         <Contact />
       </main>
       <Footer />
+      <Assistant />
+      <RevealObserver />
     </>
   );
 }

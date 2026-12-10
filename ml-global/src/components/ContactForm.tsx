@@ -10,7 +10,7 @@ const interests = [
 ];
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-ink/15 bg-paper px-4 py-3 outline-none transition-colors focus:border-navy";
+  "mt-2 w-full rounded-xl border border-transparent bg-paper px-4 py-3.5 outline-none transition focus:border-brass focus:bg-white focus:ring-4 focus:ring-brass/15";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -36,7 +36,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl bg-paper p-8 shadow-sm md:p-10">
+    <form onSubmit={onSubmit} className="rounded-3xl bg-white p-8 shadow-xl shadow-navy/5 ring-1 ring-black/5 md:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm font-medium">
           Nombre
@@ -63,7 +63,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={!hasWhatsapp && !hasEmail}
-        className="mt-7 w-full rounded-full bg-navy px-7 py-3.5 font-medium text-paper transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-7 w-full rounded-full bg-navy px-7 py-4 font-semibold text-paper transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
       >
         {hasWhatsapp ? "Enviar por WhatsApp" : "Enviar por correo"}
       </button>
@@ -72,10 +72,7 @@ export function ContactForm() {
         {sent
           ? "Abrimos tu mensaje en una nueva ventana: solo falta enviarlo."
           : hasWhatsapp || hasEmail
-            ? [
-                contact.whatsappDisplay && `WhatsApp ${contact.whatsappDisplay}`,
-                contact.email,
-              ]
+            ? [contact.whatsappDisplay && `WhatsApp ${contact.whatsappDisplay}`, contact.email]
                 .filter(Boolean)
                 .join(" · ")
             : "Canales de contacto próximamente."}

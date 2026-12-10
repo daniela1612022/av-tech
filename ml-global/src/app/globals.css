@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f6f2ea;
-  --paper-deep: #ece5d8;
-  --ink: #12202f;
-  --ink-soft: #3c4a5a;
-  --navy: #0f2236;
-  --brass: #a8834a;
-  --brass-soft: #d8bf8f;
+  --paper: #f7f5f0;
+  --paper-deep: #eeeae1;
+  --ink: #0e1a28;
+  --ink-soft: #4a5868;
+  --navy: #0b1b2e;
+  --navy-light: #142a44;
+  --brass: #b8914f;
+  --brass-soft: #e2c992;
 }
 
 @theme inline {
@@ -16,9 +17,10 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
   --color-brass: var(--brass);
   --color-brass-soft: var(--brass-soft);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-jakarta);
   --font-serif: var(--font-fraunces);
 }
 
@@ -37,26 +39,70 @@ body {
   color: var(--ink);
 }
 
+.text-gold {
+  background: linear-gradient(100deg, #f3dfae 0%, #c9a05a 45%, #f0d79f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Aparición al hacer scroll (ver RevealObserver). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
 .rise {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(184 145 79 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(184 145 79 / 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise {
+  .rise,
+  .pulse-ring {
     animation: none;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

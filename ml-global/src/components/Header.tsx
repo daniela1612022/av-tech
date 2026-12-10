@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks } from "@/content/site";
 import { Logo } from "./Logo";
+
+const links = [
+  { label: "Servicios", href: "#servicios" },
+  { label: "Cómo trabajamos", href: "#metodo" },
+  { label: "Nosotras", href: "#nosotras" },
+  { label: "Preguntas", href: "#faq" },
+  { label: "Contacto", href: "#contacto" },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -17,36 +24,38 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "bg-navy/95 shadow-lg shadow-navy/20 backdrop-blur" : "bg-navy"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "bg-navy/90 shadow-xl shadow-black/10 backdrop-blur-md"
+          : "bg-gradient-to-b from-navy/70 to-transparent"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <a href="#inicio" aria-label="ML Global Consultores, inicio">
           <Logo className="h-12 w-auto" />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
-          {navLinks.map((link) => (
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-paper/75 transition-colors hover:text-paper"
+              className="rounded-full px-4 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contacto"
-            className="rounded-full bg-brass px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:bg-brass-soft"
+            className="ml-3 rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-navy transition hover:bg-brass-soft"
           >
-            Agenda un diagnóstico
+            Diagnóstico Flash
           </a>
         </nav>
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-md md:hidden"
+          className="grid size-11 place-items-center rounded-full text-white lg:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -54,13 +63,13 @@ export function Header() {
         >
           <span className="relative block h-3 w-5">
             <span
-              className={`absolute left-0 top-0 h-px w-5 bg-paper transition-transform ${
-                open ? "translate-y-1.5 rotate-45" : ""
+              className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-current transition-transform ${
+                open ? "translate-y-[5px] rotate-45" : ""
               }`}
             />
             <span
-              className={`absolute bottom-0 left-0 h-px w-5 bg-paper transition-transform ${
-                open ? "-translate-y-1.5 -rotate-45" : ""
+              className={`absolute bottom-0 left-0 h-0.5 w-5 rounded bg-current transition-transform ${
+                open ? "-translate-y-[5px] -rotate-45" : ""
               }`}
             />
           </span>
@@ -68,17 +77,24 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="menu-movil" className="border-t border-paper/10 px-6 pb-6 md:hidden" aria-label="Menú móvil">
-          {[...navLinks, { label: "Contacto", href: "#contacto" }].map((link) => (
+        <nav id="menu-movil" className="px-6 pb-8 lg:hidden" aria-label="Menú móvil">
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block border-b border-paper/10 py-4 font-serif text-xl text-paper"
+              className="block border-b border-white/10 py-4 text-lg text-white"
             >
               {link.label}
             </a>
           ))}
+          <a
+            href="#contacto"
+            onClick={() => setOpen(false)}
+            className="mt-6 block rounded-full bg-brass py-3.5 text-center font-semibold text-navy"
+          >
+            Agenda tu Diagnóstico Flash
+          </a>
         </nav>
       )}
     </header>

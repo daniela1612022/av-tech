@@ -293,3 +293,68 @@ export const founders: Founder[] = [
     email: "l.rodriguez@mlconsultores.co",
   },
 ];
+
+export const stats = [
+  { value: "21", suffix: "años", label: "de experiencia en banca y sector real" },
+  { value: "2", suffix: "semanas", label: "para un Diagnóstico Flash con cifras" },
+  { value: "+200", suffix: "", label: "empresas y personas por sanear al 2029" },
+  { value: "0", suffix: "sanciones", label: "DIAN y JCC: la meta con cada cliente" },
+];
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+  // Palabras que el asistente usa para encontrar esta respuesta.
+  keywords: string[];
+};
+
+export const faqs: FaqItem[] = [
+  {
+    question: "¿Con qué tipo de clientes trabajan?",
+    answer:
+      "Con emprendedores, pymes y personas naturales que necesitan ordenar sus finanzas, y con empresas y entidades financieras que buscan eficiencia operativa, medios de pago o control de riesgo.",
+    keywords: ["clientes", "pyme", "pymes", "empresa", "emprendedor", "persona", "quien", "quién"],
+  },
+  {
+    question: "¿Qué es el Diagnóstico Flash?",
+    answer:
+      "Es nuestro punto de partida: en 2 semanas revisamos tu operación y tus cifras y te entregamos un informe concreto con cuánto estás perdiendo, dónde y qué priorizar.",
+    keywords: ["diagnostico", "diagnóstico", "flash", "empezar", "inicio", "primer", "paso"],
+  },
+  {
+    question: "¿Cómo cobran sus servicios?",
+    answer:
+      "Los servicios contables recurrentes se cotizan según el tamaño de tu operación. En consultoría cobramos por impacto, no por horas: cada etapa tiene entregables y resultados medibles. Escríbenos y te enviamos una propuesta.",
+    keywords: ["precio", "precios", "costo", "cuesta", "cobran", "tarifa", "valor", "cotizacion", "cotización", "pagar"],
+  },
+  {
+    question: "Estoy atrasado con la DIAN, ¿pueden ayudarme?",
+    answer:
+      "Sí. El saneamiento y la organización financiera son parte de nuestro primer pilar: ponemos al día tu contabilidad e impuestos y dejamos un orden que se sostiene, para evitar sanciones.",
+    keywords: ["dian", "atrasado", "impuestos", "sancion", "sanción", "sanciones", "declaracion", "declaración", "renta", "iva"],
+  },
+  {
+    question: "¿Llevan la contabilidad bajo NIIF?",
+    answer:
+      "Sí. Nuestro outsourcing contable trabaja con estándar NIIF e incluye contabilidad, impuestos y reportes. También hacemos revisoría fiscal y auditoría interna y externa.",
+    keywords: ["niif", "contabilidad", "contable", "outsourcing", "revisoria", "revisoría", "auditoria", "auditoría", "revisor"],
+  },
+  {
+    question: "¿Ayudan con deudas y créditos personales?",
+    answer:
+      "Sí. Diseñamos una estrategia para sanear, priorizar y renegociar créditos y deudas, y ofrecemos asesoría financiera personal para que vuelvas a tener el control.",
+    keywords: ["deuda", "deudas", "credito", "crédito", "creditos", "créditos", "banco", "personal", "prestamo", "préstamo"],
+  },
+  {
+    question: "¿Cómo protegen la información de mi empresa?",
+    answer:
+      "La confidencialidad es uno de nuestros valores: la información financiera es sagrada. Solo la usamos para el trabajo acordado y con acceso restringido.",
+    keywords: ["confidencial", "confidencialidad", "informacion", "información", "datos", "seguridad", "privacidad"],
+  },
+  {
+    question: "¿Por qué trabajan con Scrum?",
+    answer:
+      "Porque entrega resultados rápidos y medibles: dividimos cada proyecto en sprints cortos, con avances visibles cada pocas semanas en lugar de un informe al final.",
+    keywords: ["scrum", "agil", "ágil", "agiles", "ágiles", "sprint", "sprints", "metodologia", "metodología", "tiempo", "cuanto tarda", "cuánto"],
+  },
+];
