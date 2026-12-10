@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { company, contact, founders, legalLinks, serviceGroups, site } from "@/content/site";
 import { OpenBookingButton } from "./BookingModal";
+import { CookiePreferencesButton } from "./CookieBanner";
 import {
   ArrowIcon,
   ArrowUpIcon,
@@ -51,9 +52,9 @@ export function Footer() {
                 href={`https://wa.me/${contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-glass px-6 py-3.5"
+                className="btn btn-gold-outline px-6 py-3.5"
               >
-                <WhatsAppIcon className="size-5 text-whatsapp" /> WhatsApp
+                <WhatsAppIcon className="size-5" /> WhatsApp
               </a>
             )}
           </div>
@@ -170,6 +171,9 @@ export function Footer() {
                 </li>
               );
             })}
+            <li>
+              <CookiePreferencesButton className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 ring-1 ring-white/10 transition hover:text-white hover:ring-brass-soft/50" />
+            </li>
           </ul>
           <a
             href="#inicio"

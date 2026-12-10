@@ -818,9 +818,9 @@ export function FinalCta() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-glass px-8 py-4"
+              className="btn btn-gold-outline px-8 py-4"
             >
-              <WhatsAppIcon className="size-5 text-whatsapp" /> Escribir por WhatsApp
+              <WhatsAppIcon className="size-5" /> Escribir por WhatsApp
             </a>
           )}
         </div>
@@ -856,7 +856,7 @@ export function Contact() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn bg-whatsapp px-5 py-3.5 text-white sm:col-span-2"
+                className="btn btn-gold px-5 py-3.5 sm:col-span-2"
               >
                 <WhatsAppIcon className="size-5" /> WhatsApp {contact.whatsappDisplay}
               </a>
