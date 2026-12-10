@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QuickContact } from "@/components/QuickContact";
 import { RevealObserver } from "@/components/RevealObserver";
+import { CursorEffect } from "@/components/CursorEffect";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/content/site";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Assistant />
         <BookingModal />
         <RevealObserver />
+        <CursorEffect />
       </body>
     </html>
   );

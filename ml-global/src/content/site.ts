@@ -14,8 +14,8 @@ export const site = {
 // Canales de contacto. Los botones de WhatsApp solo aparecen si hay número.
 export const contact = {
   email: "servicioalcliente@mlconsultores.co",
-  whatsapp: "", // PENDIENTE: solo dígitos con indicativo, p. ej. "573001234567"
-  whatsappDisplay: "", // p. ej. "+57 300 123 4567"
+  whatsapp: "573132867046",
+  whatsappDisplay: "+57 313 286 7046",
   linkedin: "", // PENDIENTE: URL de la página de empresa en LinkedIn
   directory: [
     { label: "Servicio al cliente", email: "servicioalcliente@mlconsultores.co" },
@@ -59,11 +59,34 @@ export const whoWeAre =
 export const whatWeTransform =
   "Acompañamos a compañías que han crecido sin una estructura que las respalde. Resolvemos la falta de control en sus procesos contables, operativos y de talento humano, que se traduce en pérdida de recursos, tiempo y oportunidades de negocio. Implementamos reingeniería contable, digitalización de procesos y gestión efectiva del talento para lograr eficiencia, cumplimiento y mejora continua.";
 
-export const mission =
-  "Brindar soluciones integrales de consultoría contable, financiera y operativa que permitan a empresas, emprendedores y personas naturales organizar sus finanzas, cumplir la normativa vigente y transformar sus procesos mediante metodologías ágiles, con transparencia, cumplimiento legal y decisiones financieras orientadas al crecimiento sostenible.";
+export type PurposeItem = {
+  label: string;
+  statement: string;
+  text: string;
+  points: string[];
+};
 
-export const vision =
-  "En 2029, ser la firma de consultoría boutique de referencia para pymes y empresas en crecimiento, reconocida por integrar la revisoría fiscal y la auditoría tradicional con la transformación operativa y digital bajo metodologías ágiles, y por haber saneado financieramente a más de 200 empresas y personas.";
+export const mission: PurposeItem = {
+  label: "Misión",
+  statement: "Ordenar, optimizar y proteger las finanzas de cada organización que acompañamos.",
+  text: "Brindamos consultoría contable, financiera y operativa integral para que empresas, emprendedores y personas naturales cumplan la normativa vigente y transformen sus procesos con metodologías ágiles, transparencia y decisiones orientadas al crecimiento sostenible.",
+  points: [
+    "Consultoría contable, financiera y operativa",
+    "Cumplimiento normativo ante DIAN y bajo NIIF",
+    "Metodologías ágiles con total transparencia",
+  ],
+};
+
+export const vision: PurposeItem = {
+  label: "Visión 2029",
+  statement: "Ser la firma boutique de referencia para las empresas que crecen en Colombia.",
+  text: "Reconocida por integrar la revisoría fiscal y la auditoría tradicional con la transformación operativa y digital, bajo metodologías ágiles y con resultados medibles.",
+  points: [
+    "Más de 200 empresas y personas saneadas financieramente",
+    "Revisoría fiscal integrada a la transformación digital",
+    "Referente boutique para pymes y empresas en crecimiento",
+  ],
+};
 
 export type ServiceGroup = {
   id: string;
@@ -195,27 +218,30 @@ export const pillars: Pillar[] = [
 
 export const engagementModel = [
   {
-    step: "1",
+    step: "01",
     title: "Diagnóstico Flash",
     duration: "2 semanas",
-    text: "Cuantificamos las pérdidas y sus causas. Entregamos un informe ejecutivo con cifras y prioridades de acción.",
+    text: "Cuantificamos las pérdidas y sus causas raíz. Usted recibe un informe ejecutivo con cifras, riesgos y prioridades de acción.",
+    deliverables: ["Informe ejecutivo cuantificado", "Mapa de riesgos fiscales", "Hoja de ruta priorizada"],
   },
   {
-    step: "2",
+    step: "02",
     title: "Implementación por impacto",
-    duration: "Por sprints",
-    text: "Honorarios ligados a resultados, no a horas. Cada sprint entrega una mejora verificable.",
+    duration: "Sprints de 2 a 4 semanas",
+    text: "Ejecutamos la hoja de ruta en ciclos cortos. Los honorarios se ligan a resultados, no a horas, y cada sprint entrega una mejora verificable.",
+    deliverables: ["Backlog priorizado por impacto", "Revisión de resultados por sprint", "Indicadores de ahorro y control"],
   },
   {
-    step: "3",
+    step: "03",
     title: "PMO y estabilización",
     duration: "Hasta la autonomía",
-    text: "Acompañamos la operación hasta que el cambio se sostiene de forma autónoma.",
+    text: "Gobernamos el cambio desde una oficina de proyectos hasta que su equipo lo sostiene de forma autónoma.",
+    deliverables: ["Tablero de control gerencial", "Procesos documentados", "Transferencia de conocimiento"],
   },
 ];
 
 export const commitments = [
-  { value: "0", label: "sanciones DIAN y JCC por gestión contable: nuestra meta" },
+  { value: "0", label: "sanciones DIAN y JCC por gestión contable: nuestra meta con cada cliente" },
   { value: "100 %", label: "de los proyectos de consultoría bajo Scrum" },
   { value: "1", label: "metodología estandarizada para cada nuevo cliente" },
 ];
@@ -343,7 +369,7 @@ export const company = {
   nit: "",
   address: "",
   city: "Colombia",
-  phone: "",
+  phone: "+57 313 286 7046",
   privacyEmail: "servicioalcliente@mlconsultores.co",
   policiesUpdated: "10 de diciembre de 2026",
 };
@@ -393,7 +419,25 @@ export const marqueeItems = [
 ];
 
 export const legalLinks = [
-  { label: "Política de tratamiento de datos", href: "/politica-de-datos/" },
-  { label: "Términos y condiciones", href: "/terminos/" },
-  { label: "Política de cookies", href: "/cookies/" },
-];
+  {
+    label: "Política de tratamiento de datos",
+    short: "Datos personales",
+    description: "Cómo recolectamos, usamos y protegemos su información (Ley 1581 de 2012).",
+    href: "/politica-de-datos/",
+    icon: "shield",
+  },
+  {
+    label: "Términos y condiciones",
+    short: "Términos de uso",
+    description: "Condiciones de acceso y uso del sitio y de sus contenidos.",
+    href: "/terminos/",
+    icon: "ledger",
+  },
+  {
+    label: "Política de cookies",
+    short: "Cookies",
+    description: "Qué se almacena en su navegador y cómo controlarlo.",
+    href: "/cookies/",
+    icon: "cookie",
+  },
+] as const;

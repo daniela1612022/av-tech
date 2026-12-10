@@ -1,5 +1,6 @@
 import {
   About,
+  Purpose,
   Audiences,
   Contact,
   Faq,
@@ -26,6 +27,7 @@ export default function Home() {
       <Method />
       <Specialized />
       <About />
+      <Purpose />
       <Values />
       <Faq />
       <FinalCta />

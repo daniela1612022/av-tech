@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/LegalPage";
+import { LegalHeading, LegalPage } from "@/components/LegalPage";
 import { company } from "@/content/site";
 
 export const metadata: Metadata = { title: "Política de cookies" };
@@ -7,17 +7,18 @@ export const metadata: Metadata = { title: "Política de cookies" };
 export default function Cookies() {
   return (
     <LegalPage
+      current="/cookies/"
       title="Política de cookies"
       intro="Explicamos de forma transparente qué información se almacena en su navegador cuando visita nuestro sitio."
     >
-      <h2>1. ¿Qué son las cookies?</h2>
+      <LegalHeading>1. ¿Qué son las cookies?</LegalHeading>
       <p>
         Las cookies y tecnologías similares (como el almacenamiento local del navegador) son
         pequeños archivos o registros que un sitio web guarda en su dispositivo para recordar
         información sobre su visita.
       </p>
 
-      <h2>2. ¿Qué utiliza este sitio?</h2>
+      <LegalHeading>2. ¿Qué utiliza este sitio?</LegalHeading>
       <p>
         Este sitio{" "}
         <strong>
@@ -31,19 +32,19 @@ export default function Cookies() {
         navegación con proveedores externos de fuentes.
       </p>
 
-      <h2>3. Servicios de terceros</h2>
+      <LegalHeading>3. Servicios de terceros</LegalHeading>
       <p>
         Al utilizar los botones de WhatsApp o correo electrónico, usted será dirigido a servicios de
         terceros que pueden emplear sus propias cookies, conforme a sus políticas de privacidad.
       </p>
 
-      <h2>4. ¿Cómo eliminar esta información?</h2>
+      <LegalHeading>4. ¿Cómo eliminar esta información?</LegalHeading>
       <p>
         Puede borrar el almacenamiento local y las cookies desde la configuración de privacidad de
         su navegador en cualquier momento. Hacerlo solo restablecerá la preferencia de tema.
       </p>
 
-      <h2>5. Contacto</h2>
+      <LegalHeading>5. Contacto</LegalHeading>
       <p>
         Para cualquier inquietud sobre esta política, escríbanos a{" "}
         <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.

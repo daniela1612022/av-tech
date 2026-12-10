@@ -194,3 +194,12 @@ export function WhatsAppIcon({ className = "size-5" }: IconProps) {
     </svg>
   );
 }
+
+export function CookieIcon({ className = "size-6" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3 3.5 3 3 0 0 0 2.5 2Z" />
+      <path d="M8.5 9.5h.01M9 14.5h.01M13.5 15.5h.01M15.5 12h.01" />
+    </svg>
+  );
+}

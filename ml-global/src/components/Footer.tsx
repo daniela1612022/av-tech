@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { company, contact, founders, legalLinks, serviceGroups, site } from "@/content/site";
 import { OpenBookingButton } from "./BookingModal";
-import { ArrowIcon, ArrowUpIcon, MailIcon, WhatsAppIcon } from "./Icons";
+import {
+  ArrowIcon,
+  ArrowUpIcon,
+  CookieIcon,
+  LedgerIcon,
+  MailIcon,
+  ShieldIcon,
+  WhatsAppIcon,
+} from "./Icons";
+
+const legalIcons = { shield: ShieldIcon, ledger: LedgerIcon, cookie: CookieIcon };
 import { Logo } from "./Logo";
 
 const firmLinks = [
@@ -143,16 +153,23 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 pb-28 pt-6 text-xs sm:px-6 md:flex-row md:items-center md:justify-between md:pb-6">
           <p>
             © {year} {company.legalName}
-            {company.nit && ` · NIT ${company.nit}`}. Todos los derechos reservados.
+            {company.nit && ` · NIT ${company.nit}`} · Todos los derechos reservados.
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {legalLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="transition hover:text-white">
-                  {l.label}
-                </a>
-              </li>
-            ))}
+          <ul className="flex flex-wrap gap-2">
+            {legalLinks.map((l) => {
+              const Icon = legalIcons[l.icon];
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white/[0.04] px-3.5 py-1.5 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white hover:ring-brass-soft/50"
+                  >
+                    <Icon className="size-3.5 text-brass-soft transition group-hover:scale-110" />
+                    {l.short}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <a
             href="#inicio"

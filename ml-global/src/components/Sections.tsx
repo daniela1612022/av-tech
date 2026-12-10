@@ -395,51 +395,85 @@ export function Method() {
   return (
     <section id="metodo" className="bg-page-alt py-20 md:py-32">
       <Container>
-        <Heading
-          center
-          kicker="Metodología"
-          title={
-            <>
-              Más que contabilidad: <Accent>consultoría de alto impacto</Accent>
-            </>
-          }
-          intro="Un modelo por etapas con metodología Scrum: usted conoce desde el inicio los entregables, los plazos y el impacto esperado."
-        />
-        <ol className="relative mt-14 grid gap-6 md:mt-16 md:grid-cols-3">
-          <span
-            aria-hidden
-            className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-gradient-to-r from-transparent via-brass to-transparent md:block"
-          />
-          {engagementModel.map((stage, i) => (
-            <li
-              key={stage.step}
-              data-reveal
-              style={{ transitionDelay: `${i * 140}ms` }}
-              className={`${card} group relative p-8 text-center transition hover:-translate-y-1.5`}
-            >
-              <span className="mx-auto grid size-20 place-items-center rounded-full bg-navy dark:bg-brass dark:text-navy text-3xl font-bold text-brass-soft ring-8 ring-page-alt transition duration-500 group-hover:rotate-[360deg]">
-                {stage.step}
-              </span>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                {stage.duration}
-              </p>
-              <h3 className="mt-2 text-xl font-bold">{stage.title}</h3>
-              <p className="mt-3 leading-relaxed text-fg-muted">{stage.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {commitments.map((item, i) => (
-            <div
-              key={item.label}
-              data-reveal
-              style={{ transitionDelay: `${i * 90}ms` }}
-              className="flex items-center gap-4 rounded-2xl bg-surface p-5 ring-1 ring-fg/10"
-            >
-              <span className="shrink-0 whitespace-nowrap text-3xl font-bold text-accent">{item.value}</span>
-              <span className="text-sm leading-snug text-fg-muted">{item.label}</span>
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.35fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Heading
+              kicker="Metodología"
+              title={
+                <>
+                  Un modelo de intervención <Accent>en tres fases</Accent>
+                </>
+              }
+              intro="Consultoría de alto impacto bajo marco Scrum: desde el primer día usted conoce los entregables, los plazos y el impacto esperado de cada fase."
+            />
+            <dl data-reveal className="mt-10 divide-y divide-fg/10 border-y border-fg/10">
+              {commitments.map((item) => (
+                <div key={item.label} className="flex items-baseline gap-5 py-5">
+                  <dt className="w-24 shrink-0 whitespace-nowrap font-serif text-4xl font-medium text-accent">
+                    {item.value}
+                  </dt>
+                  <dd className="text-sm leading-snug text-fg-muted">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <div data-reveal className="mt-10">
+              <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-dark px-7 py-3.5">
+                Iniciar con un Diagnóstico Flash <ArrowIcon className="btn-arrow size-4" />
+              </OpenBookingButton>
             </div>
-          ))}
+          </div>
+
+          <ol className="relative">
+            <span
+              aria-hidden
+              className="absolute bottom-6 left-[7px] top-3 w-px bg-gradient-to-b from-accent via-fg/15 to-transparent"
+            />
+            {engagementModel.map((stage, i) => (
+              <li
+                key={stage.step}
+                data-reveal="right"
+                style={{ transitionDelay: `${i * 140}ms` }}
+                className="group relative pb-14 pl-10 last:pb-0 sm:pl-14"
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full bg-page-alt ring-1 ring-accent/60"
+                >
+                  <span className="size-[7px] rounded-full bg-accent transition duration-300 group-hover:scale-150" />
+                </span>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-[0.18em]">
+                  <span className="text-accent">Fase {stage.step}</span>
+                  <span aria-hidden className="h-px w-8 bg-fg/20" />
+                  <span className="text-fg-muted">{stage.duration}</span>
+                </div>
+                <div className={`${card} mt-5 overflow-hidden p-7 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl sm:p-9`}>
+                  <div className="flex items-start justify-between gap-6">
+                    <h3 className="text-2xl font-bold tracking-tight sm:text-[1.7rem]">{stage.title}</h3>
+                    <span
+                      aria-hidden
+                      className="-mt-2 font-serif text-5xl font-medium leading-none text-fg/10 transition duration-300 group-hover:text-accent/50 sm:text-6xl"
+                    >
+                      {stage.step}
+                    </span>
+                  </div>
+                  <p className="mt-3 max-w-xl leading-relaxed text-fg-muted">{stage.text}</p>
+                  <div className="mt-7 border-t border-fg/10 pt-5">
+                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-fg-muted">
+                      Entregables
+                    </p>
+                    <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-3">
+                      {stage.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-2 text-sm font-medium">
+                          <span aria-hidden className="mt-[0.55rem] h-px w-3 shrink-0 bg-accent" />
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </Container>
     </section>
@@ -597,21 +631,68 @@ export function About() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {[
-            { title: "Misión", text: mission },
-            { title: "Visión 2029", text: vision },
-          ].map((item, i) => (
+      </Container>
+    </section>
+  );
+}
+
+export function Purpose() {
+  const items = [mission, vision];
+  return (
+    <section id="proposito" className="on-dark relative isolate overflow-hidden bg-navy py-20 md:py-32">
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+      />
+      <div aria-hidden className="float-slow absolute -right-40 -top-32 -z-10 size-[34rem] rounded-full bg-brass/15 blur-3xl" />
+      <div aria-hidden className="float-slower absolute -bottom-40 -left-40 -z-10 size-[28rem] rounded-full bg-brass/10 blur-3xl" />
+      <Container>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <Heading
+            light
+            kicker="Propósito"
+            title={
+              <>
+                Lo que nos guía y <Accent>hacia dónde vamos</Accent>
+              </>
+            }
+          />
+          <p data-reveal className="max-w-sm text-white/65 lg:pb-2 lg:text-right">
+            Un compromiso de largo plazo con la solidez financiera de nuestros clientes.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 lg:grid-cols-2">
+          {items.map((item, i) => (
             <article
-              key={item.title}
-              data-reveal
-              style={{ transitionDelay: `${i * 120}ms` }}
-              className="on-dark rounded-3xl bg-navy p-7 text-white ring-1 ring-white/10 sm:p-10"
+              key={item.label}
+              data-reveal={i === 0 ? "left" : "right"}
+              className="group relative flex flex-col bg-navy p-8 transition duration-500 hover:bg-navy-light sm:p-12"
             >
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-soft">
-                {item.title}
-              </h3>
-              <p className="mt-4 leading-relaxed text-white/85">{item.text}</p>
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-brass via-brass-soft to-transparent transition duration-700 group-hover:scale-x-100"
+              />
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-soft">
+                  {item.label}
+                </h3>
+                <span aria-hidden className="font-serif text-sm italic text-white/40">
+                  {i === 0 ? "I" : "II"}
+                </span>
+              </div>
+              <p className="mt-6 font-serif text-2xl font-medium leading-snug text-white text-balance sm:text-[2rem]">
+                {item.statement}
+              </p>
+              <p className="mb-8 mt-6 leading-relaxed text-white/70">{item.text}</p>
+              <ul className="mt-auto space-y-3 border-t border-white/10 pt-6">
+                {item.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-sm text-white/85">
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-brass-soft" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>

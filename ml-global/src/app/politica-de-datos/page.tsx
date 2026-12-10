@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage, ResponsibleParty } from "@/components/LegalPage";
+import { LegalHeading, LegalPage, ResponsibleParty } from "@/components/LegalPage";
 import { company } from "@/content/site";
 
 export const metadata: Metadata = { title: "Política de tratamiento de datos personales" };
@@ -7,20 +7,21 @@ export const metadata: Metadata = { title: "Política de tratamiento de datos pe
 export default function DataPolicy() {
   return (
     <LegalPage
+      current="/politica-de-datos/"
       title="Política de tratamiento de datos personales"
       intro="En cumplimiento de la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015), ML Global Consultores S.A.S. adopta la presente política para el tratamiento de los datos personales que recolecta."
     >
-      <h2>1. Responsable del tratamiento</h2>
+      <LegalHeading>1. Responsable del tratamiento</LegalHeading>
       <ResponsibleParty />
 
-      <h2>2. Alcance</h2>
+      <LegalHeading>2. Alcance</LegalHeading>
       <p>
         Esta política aplica a los datos personales de clientes, prospectos, proveedores,
         colaboradores y visitantes del sitio web que sean recolectados, almacenados, usados,
         circulados o suprimidos por {company.legalName}.
       </p>
 
-      <h2>3. Datos que recolectamos</h2>
+      <LegalHeading>3. Datos que recolectamos</LegalHeading>
       <p>
         A través de los formularios de contacto, agendamiento y del asistente virtual podemos
         recolectar: nombre completo, empresa, correo electrónico, número de teléfono y la
@@ -28,7 +29,7 @@ export default function DataPolicy() {
         través del sitio web.
       </p>
 
-      <h2>4. Finalidades del tratamiento</h2>
+      <LegalHeading>4. Finalidades del tratamiento</LegalHeading>
       <ul>
         <li>Atender solicitudes de información, cotizaciones y agendamiento de asesorías.</li>
         <li>Prestar los servicios contratados y gestionar la relación contractual.</li>
@@ -37,7 +38,7 @@ export default function DataPolicy() {
         <li>Elaborar estadísticas internas para mejorar la calidad del servicio.</li>
       </ul>
 
-      <h2>5. Derechos de los titulares</h2>
+      <LegalHeading>5. Derechos de los titulares</LegalHeading>
       <p>De acuerdo con el artículo 8 de la Ley 1581 de 2012, usted tiene derecho a:</p>
       <ul>
         <li>Conocer, actualizar y rectificar sus datos personales.</li>
@@ -54,14 +55,14 @@ export default function DataPolicy() {
         <li>Acceder en forma gratuita a sus datos personales objeto de tratamiento.</li>
       </ul>
 
-      <h2>6. Autorización</h2>
+      <LegalHeading>6. Autorización</LegalHeading>
       <p>
         El tratamiento de datos requiere la autorización previa, expresa e informada del titular. Al
         marcar la casilla de autorización en nuestros formularios, usted acepta el tratamiento de
         sus datos conforme a esta política.
       </p>
 
-      <h2>7. Procedimiento para consultas y reclamos</h2>
+      <LegalHeading>7. Procedimiento para consultas y reclamos</LegalHeading>
       <p>
         Las solicitudes deben dirigirse al correo{" "}
         <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>, indicando nombre,
@@ -79,21 +80,21 @@ export default function DataPolicy() {
         </li>
       </ul>
 
-      <h2>8. Seguridad y confidencialidad</h2>
+      <LegalHeading>8. Seguridad y confidencialidad</LegalHeading>
       <p>
         Adoptamos medidas técnicas, humanas y administrativas razonables para proteger los datos
         personales contra adulteración, pérdida, consulta o acceso no autorizado. La información
         financiera de nuestros clientes se maneja bajo estrictos criterios de confidencialidad.
       </p>
 
-      <h2>9. Transferencia y transmisión</h2>
+      <LegalHeading>9. Transferencia y transmisión</LegalHeading>
       <p>
         Los datos personales no serán vendidos ni cedidos a terceros. Podrán ser transmitidos a
         proveedores que presten servicios a la firma (por ejemplo, alojamiento web o correo
         electrónico), quienes estarán obligados a garantizar su confidencialidad y seguridad.
       </p>
 
-      <h2>10. Vigencia</h2>
+      <LegalHeading>10. Vigencia</LegalHeading>
       <p>
         Esta política rige a partir de su publicación. Los datos se conservarán durante el tiempo
         necesario para cumplir las finalidades descritas y las obligaciones legales aplicables.
