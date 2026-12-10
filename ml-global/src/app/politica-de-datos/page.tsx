@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { LegalHeading, LegalPage, ResponsibleParty } from "@/components/LegalPage";
 import { company } from "@/content/site";
 
-export const metadata: Metadata = { title: "Política de tratamiento de datos personales" };
+export const metadata: Metadata = {
+  title: "Política de tratamiento de datos personales",
+  description: "Política de tratamiento de datos personales de ML Global Consultores S.A.S. conforme a la Ley 1581 de 2012: finalidades, derechos de los titulares y procedimiento de consultas y reclamos.",
+  alternates: { canonical: "/politica-de-datos/" },
+};
 
 export default function DataPolicy() {
   return (

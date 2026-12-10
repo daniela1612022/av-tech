@@ -2,6 +2,7 @@ import Link from "next/link";
 import { company, contact, founders, legalLinks, serviceGroups, site } from "@/content/site";
 import { OpenBookingButton } from "./BookingModal";
 import { CookiePreferencesButton } from "./CookieBanner";
+import { DarkFx } from "./DarkFx";
 import {
   ArrowIcon,
   ArrowUpIcon,
@@ -26,11 +27,8 @@ const firmLinks = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="on-dark relative overflow-hidden bg-navy text-white/70">
-      <div
-        aria-hidden
-        className="float-slower absolute -left-40 top-0 size-[30rem] rounded-full bg-brass/10 blur-3xl"
-      />
+    <footer className="on-dark relative isolate overflow-hidden bg-navy text-white/70">
+      <DarkFx beam={false} particles={8} />
 
       {/* Franja de llamado a la acción */}
       <div className="relative border-b border-white/10">

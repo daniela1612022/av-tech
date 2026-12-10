@@ -303,17 +303,22 @@ details > summary::-webkit-details-marker {
   initial-value: 0deg;
   inherits: false;
 }
-/* Borde dorado animado para tarjetas destacadas. */
-.glow-border {
-  position: relative;
-}
+/* Borde dorado animado para tarjetas destacadas. El elemento debe tener
+   posición (relative/absolute) desde sus clases; aquí no se fija para no
+   anular utilidades como "absolute". El brillo se dibuja solo en el borde. */
 .glow-border::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
+  inset: 0;
   border-radius: inherit;
+  padding: 1.5px;
   background: conic-gradient(from var(--angle), transparent 60%, #e2c992, #b8914f, transparent 90%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
   animation: spin-border 6s linear infinite;
 }
 
@@ -538,5 +543,429 @@ details > summary::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .cookie-pop {
     animation: none;
+  }
+}
+
+/* ---------- Fondo animado de las secciones oscuras ---------- */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-blob {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.fx-blob-1 {
+  width: max(70vw, min(48rem, 120vw));
+  max-width: 48rem;
+  left: -25%;
+  top: -20%;
+  background: radial-gradient(circle, rgb(184 145 79 / 0.34), transparent 62%);
+  animation: fx-drift-1 16s ease-in-out infinite alternate;
+}
+.fx-blob-2 {
+  width: max(65vw, min(40rem, 110vw));
+  max-width: 40rem;
+  right: -25%;
+  bottom: -25%;
+  background: radial-gradient(circle, rgb(226 201 146 / 0.22), transparent 62%);
+  animation: fx-drift-2 20s ease-in-out infinite alternate;
+}
+.fx-blob-3 {
+  width: max(60vw, min(36rem, 100vw));
+  max-width: 36rem;
+  left: 35%;
+  top: 30%;
+  background: radial-gradient(circle, rgb(64 120 196 / 0.32), transparent 62%);
+  animation: fx-drift-3 24s ease-in-out infinite alternate;
+}
+@keyframes fx-drift-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(45%, 30%) scale(1.2);
+  }
+  100% {
+    transform: translate(10%, 60%) scale(0.9);
+  }
+}
+@keyframes fx-drift-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-40%, -35%) scale(1.15);
+  }
+  100% {
+    transform: translate(-15%, -60%) scale(0.95);
+  }
+}
+@keyframes fx-drift-3 {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+  }
+  50% {
+    transform: translate(-55%, -25%) scale(1.25);
+  }
+  100% {
+    transform: translate(-20%, 25%) scale(1);
+  }
+}
+
+.fx-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(to right, #fff 1px, transparent 1px),
+    linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  animation: fx-grid 10s linear infinite;
+}
+@keyframes fx-grid {
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+.fx-beam {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(226 201 146 / 0.1) 45%,
+    rgb(255 255 255 / 0.08) 50%,
+    rgb(226 201 146 / 0.1) 55%,
+    transparent
+  );
+  transform: translateX(-120%) rotate(18deg);
+  animation: fx-beam 9s ease-in-out infinite;
+}
+@keyframes fx-beam {
+  0%,
+  15% {
+    transform: translateX(-120%) rotate(18deg);
+  }
+  65%,
+  100% {
+    transform: translateX(260%) rotate(18deg);
+  }
+}
+
+.fx-particles {
+  position: absolute;
+  inset: 0;
+}
+.fx-particles i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--s);
+  transform: translateY(100%);
+  animation: fx-rise var(--d) linear var(--delay) infinite;
+}
+.fx-particles i::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: #f1dba4;
+  box-shadow:
+    0 0 6px 1px rgb(241 219 164 / 0.8),
+    0 0 14px 2px rgb(184 145 79 / 0.5);
+  animation: fx-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes fx-rise {
+  0% {
+    transform: translate(0, 100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(18px, 40%);
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-10px, -5%);
+    opacity: 0;
+  }
+}
+@keyframes fx-twinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Destello automático en tarjetas: al aparecer y, en las marcadas, en bucle.
+   Así el efecto también se ve en teléfonos, donde no existe el "hover". */
+@keyframes shine-pass {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+.card-shine.is-visible::after {
+  animation: shine-pass 1.3s 0.35s ease both;
+  animation-fill-mode: backwards;
+}
+@keyframes shine-loop-pass {
+  0%,
+  70% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+.shine-loop::after {
+  animation: shine-loop-pass 6s ease-in-out infinite;
+  animation-delay: var(--shine-delay, 0s);
+}
+.card-shine:active::after {
+  transform: translateX(130%);
+}
+
+/* Respiración suave del brillo dorado en botones principales (también en móvil). */
+@keyframes gold-breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 10px 30px -10px rgb(184 145 79 / 0.7);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 14px 44px -8px rgb(214 176 106 / 0.95);
+  }
+}
+.btn-breathe {
+  animation: gold-breathe 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-blob,
+  .fx-grid,
+  .fx-beam,
+  .fx-particles i,
+  .fx-particles i::before,
+  .shine-loop::after,
+  .card-shine.is-visible::after,
+  .btn-breathe {
+    animation: none !important;
+  }
+  .fx-beam,
+  .fx-particles {
+    display: none;
+  }
+}
+
+/* ---------- Tablero ilustrativo del banner ---------- */
+.hv-card {
+  animation: hv-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+@keyframes hv-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hv-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hv-draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.8s forwards;
+}
+@keyframes hv-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hv-area {
+  opacity: 0;
+  animation: hv-fade 1.2s ease 2s forwards;
+}
+.hv-fade {
+  opacity: 0;
+  animation: hv-fade 1.2s ease 0.6s forwards;
+}
+@keyframes hv-fade {
+  to {
+    opacity: 1;
+  }
+}
+.hv-dot {
+  opacity: 0;
+  animation:
+    hv-fade 0.4s ease 2.9s forwards,
+    pulse-ring 2.2s ease-out 3.3s infinite;
+}
+.hv-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: hv-bar 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes hv-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hv-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.hv-float-a {
+  animation:
+    hv-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both,
+    hv-bob 5s ease-in-out 2s infinite;
+}
+.hv-float-b {
+  animation:
+    hv-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.4s both,
+    hv-bob 6s ease-in-out 2.5s infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-card,
+  .hv-draw,
+  .hv-area,
+  .hv-fade,
+  .hv-dot,
+  .hv-bar,
+  .hv-float-a,
+  .hv-float-b {
+    animation: none !important;
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+}
+
+/* ---------- Fondo sutil de las secciones claras ---------- */
+.lfx {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lfx-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 17%, transparent) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 55% at 85% 15%, black, transparent 70%);
+  animation: lfx-dots 30s linear infinite;
+}
+.lfx-b .lfx-dots {
+  mask-image: radial-gradient(ellipse 60% 55% at 10% 85%, black, transparent 70%);
+}
+@keyframes lfx-dots {
+  to {
+    background-position: 44px 22px;
+  }
+}
+.lfx-blob {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.lfx-blob-1 {
+  width: min(42rem, 110vw);
+  right: -18%;
+  top: -22%;
+  background: radial-gradient(circle, rgb(184 145 79 / 0.22), transparent 62%);
+  animation: fx-drift-2 26s ease-in-out infinite alternate;
+}
+.lfx-blob-2 {
+  width: min(36rem, 100vw);
+  left: -18%;
+  bottom: -22%;
+  background: radial-gradient(circle, rgb(64 120 196 / 0.13), transparent 62%);
+  animation: fx-drift-1 32s ease-in-out infinite alternate;
+}
+.lfx-b .lfx-blob-1 {
+  right: auto;
+  left: -18%;
+}
+.lfx-b .lfx-blob-2 {
+  left: auto;
+  right: -18%;
+}
+.lfx-lines {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(60rem, 140vw);
+  height: 70%;
+  opacity: 0.55;
+  mask-image: linear-gradient(to left, black 20%, transparent);
+}
+.lfx-b .lfx-lines {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+.lfx-lines path {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1;
+  stroke-opacity: 0.35;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0.35 0.65;
+  animation: lfx-flow 14s linear infinite;
+}
+.lfx-lines path:nth-child(2) {
+  stroke-opacity: 0.22;
+  animation-duration: 18s;
+}
+.lfx-lines path:nth-child(3) {
+  stroke-opacity: 0.18;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+@keyframes lfx-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lfx-dots,
+  .lfx-blob,
+  .lfx-lines path {
+    animation: none !important;
   }
 }

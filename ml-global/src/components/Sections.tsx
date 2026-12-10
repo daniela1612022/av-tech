@@ -20,6 +20,9 @@ import {
   whoWeAre,
 } from "@/content/site";
 import { OpenBookingButton } from "./BookingModal";
+import { DarkFx } from "./DarkFx";
+import { HeroVisual } from "./HeroVisual";
+import { LightFx } from "./LightFx";
 import { ContactForm } from "./ContactForm";
 import { CountUp } from "./CountUp";
 import {
@@ -86,7 +89,7 @@ function Heading({
       </h2>
       {intro && (
         <p
-          className={`mt-5 text-base leading-relaxed sm:text-lg ${light ? "text-white/75" : "text-fg-muted"}`}
+          className={`mt-5 hidden text-base leading-relaxed sm:block sm:text-lg ${light ? "text-white/75" : "text-fg-muted"}`}
         >
           {intro}
         </p>
@@ -107,7 +110,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy"
+      className="on-dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy"
     >
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <Image
@@ -120,52 +123,42 @@ export function Hero() {
         />
       </div>
       {/* Capas para que el texto siempre tenga contraste sobre la foto. */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40 md:to-navy/20" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/30 to-navy/40" />
-      <div
-        aria-hidden
-        className="float-slow absolute -left-32 top-1/3 -z-10 size-96 rounded-full bg-brass/20 blur-3xl"
-      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/40 to-navy/50" />
+      <DarkFx />
 
-      <Container className="w-full pb-14 pt-32 sm:pb-20 md:pb-24">
-        <div className="max-w-3xl">
+      <Container className="grid w-full items-center gap-14 pb-20 pt-28 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
+        <div className="max-w-2xl">
           <p className="rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brass-soft ring-1 ring-white/15 backdrop-blur sm:text-xs">
             <span className="size-1.5 animate-pulse rounded-full bg-brass-soft" />
-            Consultoría contable, fiscal y financiera
+            Consultoría contable y financiera
           </p>
           <h1 className="rise mt-6 text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white [animation-delay:100ms] sm:text-6xl md:text-7xl">
             Con nuestro talento, <Accent>transformamos</Accent> empresas.
           </h1>
-          <p className="rise mt-6 max-w-2xl text-base leading-relaxed text-white/80 [animation-delay:200ms] sm:text-lg md:text-xl">
-            {valueProposition.body}
+          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-white/80 [animation-delay:200ms] md:text-xl">
+            {valueProposition.short}
           </p>
           <div className="rise mt-9 flex flex-col gap-3 [animation-delay:300ms] sm:flex-row sm:flex-wrap sm:gap-4">
-            <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-gold px-7 py-4">
+            <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-gold btn-breathe px-7 py-4">
               Agendar Diagnóstico Flash <ArrowIcon className="btn-arrow size-5" />
             </OpenBookingButton>
             <a href="#servicios" className="btn btn-glass px-7 py-4">
               Conocer servicios
             </a>
           </div>
+          <ul className="rise mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75 [animation-delay:450ms]">
+            {valueProposition.highlights.map((h) => (
+              <li key={h} className="flex items-center gap-2">
+                <CheckIcon className="size-4 text-brass-soft" /> {h}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <ul className="mt-14 grid gap-3 md:grid-cols-3">
-          {valueProposition.promises.map((promise, i) => (
-            <li
-              key={promise.title}
-              className="rise card-shine flex gap-4 rounded-2xl bg-white/[0.08] p-5 ring-1 ring-white/15 backdrop-blur-md transition hover:bg-white/[0.12]"
-              style={{ animationDelay: `${450 + i * 120}ms` }}
-            >
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brass/25 text-brass-soft">
-                <CheckIcon className="size-4" />
-              </span>
-              <div>
-                <p className="font-semibold text-white">{promise.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/70">{promise.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="px-3 sm:px-8 lg:px-0">
+          <HeroVisual />
+        </div>
       </Container>
     </section>
   );
@@ -173,7 +166,8 @@ export function Hero() {
 
 export function Stats() {
   return (
-    <section className="on-dark border-y border-white/10 bg-navy-light py-12">
+    <section className="on-dark relative isolate overflow-hidden border-y border-white/10 bg-navy-light py-12">
+      <DarkFx grid={false} beam={false} particles={6} />
       <Container>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {stats.map((stat, i) => (
@@ -224,7 +218,8 @@ const serviceVisuals = [
 
 export function Services() {
   return (
-    <section id="servicios" className="py-20 md:py-32">
+    <section id="servicios" className="relative isolate overflow-clip py-20 md:py-32">
+      <LightFx variant="a" />
       <Container>
         <Heading
           center
@@ -267,7 +262,7 @@ export function Services() {
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{group.title}</h3>
-                  <p className="mt-2 text-fg-muted">{group.intro}</p>
+                  <p className="mt-2 hidden text-fg-muted sm:block">{group.intro}</p>
                   <ul className="mt-6 space-y-4">
                     {group.items.map((item) => (
                       <li key={item.name} className="flex gap-3">
@@ -276,7 +271,7 @@ export function Services() {
                         </span>
                         <div>
                           <p className="font-semibold leading-snug">{item.name}</p>
-                          <p className="mt-1 text-sm leading-relaxed text-fg-muted">{item.text}</p>
+                          <p className="mt-1 hidden text-sm leading-relaxed text-fg-muted sm:block">{item.text}</p>
                         </div>
                       </li>
                     ))}
@@ -308,7 +303,8 @@ const audienceIcons = {
 
 export function Audiences() {
   return (
-    <section className="bg-page-alt py-20 md:py-28">
+    <section className="relative isolate overflow-clip bg-page-alt py-20 md:py-28">
+      <LightFx variant="b" lines={false} />
       <Container>
         <Heading
           kicker="A quién acompañamos"
@@ -332,7 +328,7 @@ export function Audiences() {
                   <Icon />
                 </span>
                 <h3 className="mt-6 text-lg font-bold">{a.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{a.text}</p>
+                <p className="mt-2 hidden text-sm leading-relaxed text-fg-muted sm:block">{a.text}</p>
               </article>
             );
           })}
@@ -350,7 +346,8 @@ const transformRows = [
 
 export function Transform() {
   return (
-    <section className="py-20 md:py-32">
+    <section className="relative isolate overflow-clip py-20 md:py-32">
+      <LightFx variant="b" lines={false} />
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-14">
         <div>
           <Heading
@@ -361,7 +358,7 @@ export function Transform() {
               </>
             }
           />
-          <p data-reveal className="mt-6 text-base leading-relaxed text-fg-muted sm:text-lg">
+          <p data-reveal className="mt-6 line-clamp-3 text-base leading-relaxed text-fg-muted sm:line-clamp-none sm:text-lg">
             {whatWeTransform}
           </p>
         </div>
@@ -393,7 +390,8 @@ export function Transform() {
 
 export function Method() {
   return (
-    <section id="metodo" className="bg-page-alt py-20 md:py-32">
+    <section id="metodo" className="relative isolate overflow-clip bg-page-alt py-20 md:py-32">
+      <LightFx variant="a" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.35fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -456,7 +454,7 @@ export function Method() {
                       {stage.step}
                     </span>
                   </div>
-                  <p className="mt-3 max-w-xl leading-relaxed text-fg-muted">{stage.text}</p>
+                  <p className="mt-3 hidden max-w-xl leading-relaxed text-fg-muted sm:block">{stage.text}</p>
                   <div className="mt-7 border-t border-fg/10 pt-5">
                     <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-fg-muted">
                       Entregables
@@ -494,6 +492,7 @@ export function Specialized() {
         className="kenburns -z-20 object-cover opacity-25"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy via-navy/85 to-navy" />
+      <DarkFx />
       <Container>
         <Heading
           light
@@ -551,7 +550,8 @@ export function Specialized() {
 
 export function About() {
   return (
-    <section id="nosotras" className="py-20 md:py-32">
+    <section id="nosotras" className="relative isolate overflow-clip py-20 md:py-32">
+      <LightFx variant="b" />
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
           <div data-reveal="left" className="relative">
@@ -576,7 +576,7 @@ export function About() {
                 </>
               }
             />
-            <p data-reveal className="mt-6 text-base leading-relaxed text-fg-muted sm:text-lg">
+            <p data-reveal className="mt-6 line-clamp-4 text-base leading-relaxed text-fg-muted sm:line-clamp-none sm:text-lg">
               {whoWeAre}
             </p>
           </div>
@@ -610,7 +610,7 @@ export function About() {
                   <p className="mt-1 text-sm text-fg-muted">{founder.role}</p>
                 </div>
               </div>
-              <p className="mt-6 text-[0.95rem] leading-relaxed text-fg-muted">{founder.focus}</p>
+              <p className="mt-6 hidden text-[0.95rem] leading-relaxed text-fg-muted sm:block">{founder.focus}</p>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {founder.areas.map((area) => (
                   <li
@@ -640,12 +640,7 @@ export function Purpose() {
   const items = [mission, vision];
   return (
     <section id="proposito" className="on-dark relative isolate overflow-hidden bg-navy py-20 md:py-32">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
-      />
-      <div aria-hidden className="float-slow absolute -right-40 -top-32 -z-10 size-[34rem] rounded-full bg-brass/15 blur-3xl" />
-      <div aria-hidden className="float-slower absolute -bottom-40 -left-40 -z-10 size-[28rem] rounded-full bg-brass/10 blur-3xl" />
+      <DarkFx />
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Heading
@@ -657,7 +652,7 @@ export function Purpose() {
               </>
             }
           />
-          <p data-reveal className="max-w-sm text-white/65 lg:pb-2 lg:text-right">
+          <p data-reveal className="hidden max-w-sm text-white/65 sm:block lg:pb-2 lg:text-right">
             Un compromiso de largo plazo con la solidez financiera de nuestros clientes.
           </p>
         </div>
@@ -684,7 +679,8 @@ export function Purpose() {
               <p className="mt-6 font-serif text-2xl font-medium leading-snug text-white text-balance sm:text-[2rem]">
                 {item.statement}
               </p>
-              <p className="mb-8 mt-6 leading-relaxed text-white/70">{item.text}</p>
+              <p className="mt-6 hidden leading-relaxed text-white/70 sm:block">{item.text}</p>
+              <span className="mb-8 block" />
               <ul className="mt-auto space-y-3 border-t border-white/10 pt-6">
                 {item.points.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm text-white/85">
@@ -711,7 +707,8 @@ const valueIcons = {
 
 export function Values() {
   return (
-    <section className="bg-page-alt py-20 md:py-28">
+    <section className="relative isolate overflow-clip bg-page-alt py-20 md:py-28">
+      <LightFx variant="b" lines={false} />
       <Container>
         <Heading
           center
@@ -748,7 +745,8 @@ export function Values() {
 
 export function Faq() {
   return (
-    <section id="faq" className="py-20 md:py-32">
+    <section id="faq" className="relative isolate overflow-clip py-20 md:py-32">
+      <LightFx variant="a" lines={false} />
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading
@@ -802,10 +800,7 @@ export function FinalCta() {
           className="kenburns -z-20 object-cover opacity-30"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/90 to-navy/70" />
-        <div
-          aria-hidden
-          className="float-slow absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-brass/25 blur-3xl"
-        />
+        <DarkFx />
         <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
           En dos semanas conocerá <Accent>cuánto está perdiendo</Accent> y cómo recuperarlo.
         </h2>
@@ -831,7 +826,8 @@ export function FinalCta() {
 
 export function Contact() {
   return (
-    <section id="contacto" className="py-20 md:py-32">
+    <section id="contacto" className="relative isolate overflow-clip py-20 md:py-32">
+      <LightFx variant="b" />
       <Container className="grid gap-12 lg:grid-cols-2 lg:gap-14">
         <div>
           <Heading

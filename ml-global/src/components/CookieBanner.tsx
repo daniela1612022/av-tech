@@ -78,11 +78,10 @@ export function CookieBanner() {
           </span>
           <div>
             <h2 id="cookie-title" className="font-semibold">
-              Su privacidad es prioridad
+              Cuidamos su privacidad
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-              Utilizamos únicamente almacenamiento esencial para recordar su preferencia de tema y
-              esta elección. No empleamos cookies publicitarias ni de rastreo.{" "}
+              Solo usamos almacenamiento esencial. Sin publicidad ni rastreo.{" "}
               <Link href="/cookies/" className="font-semibold text-brass-soft underline underline-offset-2">
                 Ver política
               </Link>

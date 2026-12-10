@@ -9,6 +9,28 @@ export const site = {
     "Firma boutique de consultoría contable, fiscal, financiera y operativa. Revisoría fiscal, auditoría, outsourcing contable NIIF, saneamiento financiero y transformación de procesos para empresas, emprendedores y entidades financieras en Colombia.",
   url: "https://mlconsultores.co",
   location: "Colombia",
+  seoTitle: "ML Global Consultores | Consultoría contable, revisoría fiscal y asesoría tributaria en Colombia",
+  seoDescription:
+    "Firma de consultoría contable y financiera en Colombia: revisoría fiscal, auditoría, outsourcing contable NIIF, asesoría tributaria ante la DIAN y saneamiento financiero. Agende un Diagnóstico Flash.",
+  keywords: [
+    "consultoría contable Colombia",
+    "firma de contadores",
+    "revisoría fiscal",
+    "auditoría externa",
+    "outsourcing contable",
+    "contabilidad NIIF",
+    "asesoría tributaria DIAN",
+    "saneamiento financiero",
+    "planeación tributaria",
+    "consultoría financiera para pymes",
+    "reingeniería de procesos",
+    "estructuración de deuda",
+  ],
+  // Código de verificación de Google Search Console (meta "google-site-verification").
+  googleVerification: "",
+  // ID de medición de Google Analytics 4 (p. ej. "G-XXXXXXX"). Solo se carga si el
+  // visitante acepta las cookies.
+  gaId: "",
 } as const;
 
 // Canales de contacto. Los botones de WhatsApp solo aparecen si hay número.
@@ -36,6 +58,8 @@ export function mailLink(subject = "Solicitud de información", body = quickMess
 }
 
 export const valueProposition = {
+  short: "Contabilidad, impuestos y finanzas en orden para que su empresa crezca con respaldo.",
+  highlights: ["Cumplimiento DIAN", "Eficiencia operativa", "Solidez financiera"],
   body: "Somos el aliado estratégico que estructura su organización desde adentro: aseguramos el cumplimiento tributario ante la DIAN, optimizamos los procesos que hoy generan pérdidas y diseñamos una estrategia financiera sólida para su crecimiento.",
   promises: [
     {

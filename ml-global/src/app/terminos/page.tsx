@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { LegalHeading, LegalPage, ResponsibleParty } from "@/components/LegalPage";
 import { company } from "@/content/site";
 
-export const metadata: Metadata = { title: "Términos y condiciones" };
+export const metadata: Metadata = {
+  title: "Términos y condiciones",
+  description: "Términos y condiciones de uso del sitio web de ML Global Consultores S.A.S., firma de consultoría contable y financiera en Colombia.",
+  alternates: { canonical: "/terminos/" },
+};
 
 export default function Terms() {
   return (

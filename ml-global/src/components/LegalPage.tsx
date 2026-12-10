@@ -80,7 +80,7 @@ export function LegalPage({
             <span className="text-brass-soft">{doc.short}</span>
           </nav>
           <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-start">
-            <span className="glow-border grid size-16 shrink-0 place-items-center rounded-2xl bg-white/5 text-brass-soft ring-1 ring-white/10">
+            <span className="glow-border relative grid size-16 shrink-0 place-items-center rounded-2xl bg-white/5 text-brass-soft ring-1 ring-white/10">
               <DocIcon className="size-8" />
             </span>
             <div className="max-w-3xl">

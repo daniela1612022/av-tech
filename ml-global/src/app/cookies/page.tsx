@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { LegalHeading, LegalPage } from "@/components/LegalPage";
 import { company } from "@/content/site";
 
-export const metadata: Metadata = { title: "Política de cookies" };
+export const metadata: Metadata = {
+  title: "Política de cookies",
+  description: "Política de cookies de ML Global Consultores: qué se almacena en su navegador, para qué y cómo gestionar sus preferencias.",
+  alternates: { canonical: "/cookies/" },
+};
 
 export default function Cookies() {
   return (

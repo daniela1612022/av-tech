@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QuickContact } from "@/components/QuickContact";
 import { RevealObserver } from "@/components/RevealObserver";
+import { Analytics } from "@/components/Analytics";
 import { CookieBanner } from "@/components/CookieBanner";
 import { CursorEffect } from "@/components/CursorEffect";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -21,18 +22,37 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
-  description: site.description,
   metadataBase: new URL(site.url),
+  title: { default: site.seoTitle, template: `%s | ${site.name}` },
+  description: site.seoDescription,
+  keywords: [...site.keywords],
+  applicationName: site.name,
+  authors: [{ name: site.legalName, url: site.url }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  category: "Consultoría contable y financiera",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
+    title: site.seoTitle,
+    description: site.seoDescription,
     url: site.url,
     siteName: site.name,
     locale: "es_CO",
     type: "website",
-    images: ["/img/ai/hero.webp"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seoTitle,
+    description: site.seoDescription,
+    images: ["/og.jpg"],
+  },
+  ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -61,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RevealObserver />
         <CursorEffect />
         <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

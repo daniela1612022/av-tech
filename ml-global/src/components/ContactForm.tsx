@@ -32,6 +32,7 @@ export function ContactForm() {
     const href = contact.whatsapp
       ? whatsappLink(message)
       : `mailto:${contact.email}?subject=${encodeURIComponent("Solicitud de información")}&body=${encodeURIComponent(message)}`;
+    window.gtag?.("event", "generate_lead", { form: "contacto" });
     window.open(href, "_blank", "noopener");
     setSent(true);
   }

@@ -130,6 +130,7 @@ export function BookingModal() {
     const href = contact.whatsapp
       ? whatsappLink(text)
       : `mailto:${contact.email}?subject=${encodeURIComponent(`Solicitud de asesoría: ${topic}`)}&body=${encodeURIComponent(text)}`;
+    window.gtag?.("event", "generate_lead", { form: "agendamiento", topic });
     window.open(href, "_blank", "noopener");
     setSent(true);
   }

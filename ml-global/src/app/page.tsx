@@ -14,10 +14,12 @@ import {
   Transform,
   Values,
 } from "@/components/Sections";
+import { StructuredData } from "@/components/StructuredData";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Hero />
       <Stats />
       <Marquee />
