@@ -984,3 +984,38 @@ details > summary::-webkit-details-marker {
     pointer-events: none;
   }
 }
+
+/* ---------- Gráfico interactivo del banner ---------- */
+.hc-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: hc-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: fill-opacity 0.4s ease;
+}
+@keyframes hc-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.hc-node {
+  animation: hv-fade 0.4s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+.hc-tip {
+  animation: hc-tip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes hc-tip {
+  from {
+    opacity: 0;
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-bar,
+  .hc-node,
+  .hc-tip {
+    animation: none;
+    opacity: 1;
+  }
+}

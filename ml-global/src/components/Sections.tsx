@@ -162,7 +162,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="order-first sm:order-none sm:px-8 sm:pt-4 lg:px-0 lg:pt-0">
+        <div className="hidden sm:block sm:px-8 sm:pt-4 lg:px-0 lg:pt-0">
           <HeroVisual />
         </div>
       </Container>

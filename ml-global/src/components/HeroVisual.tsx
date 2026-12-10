@@ -1,4 +1,5 @@
 import { CheckIcon, ShieldIcon } from "./Icons";
+import { HeroChart } from "./HeroChart";
 
 // Composición ilustrativa del banner: un tablero financiero que representa el
 // trabajo de la firma (cifras en orden, cumplimiento y crecimiento). No muestra
@@ -20,58 +21,7 @@ export function HeroVisual() {
           </span>
         </div>
 
-        {/* Gráfico */}
-        <div className="relative mt-3 h-20 sm:mt-5 sm:h-40">
-          <svg viewBox="0 0 320 140" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="hv-area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#e2c992" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#e2c992" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="hv-line" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#b8914f" />
-                <stop offset="100%" stopColor="#f1dba4" />
-              </linearGradient>
-            </defs>
-            {[28, 62, 96].map((y) => (
-              <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="white" strokeOpacity="0.07" />
-            ))}
-            {/* Antes: línea gris que cae */}
-            <path
-              className="hv-fade"
-              d="M0 70 C 40 66, 70 80, 110 86 S 180 100, 220 104 S 290 112, 320 116"
-              fill="none"
-              stroke="white"
-              strokeOpacity="0.25"
-              strokeWidth="2"
-              strokeDasharray="4 6"
-            />
-            {/* Después: línea dorada que crece */}
-            <path
-              className="hv-area"
-              d="M0 112 C 40 108, 70 100, 110 88 S 170 70, 210 56 S 280 30, 320 18 L320 140 L0 140 Z"
-              fill="url(#hv-area)"
-            />
-            <path
-              className="hv-draw"
-              pathLength={1}
-              d="M0 112 C 40 108, 70 100, 110 88 S 170 70, 210 56 S 280 30, 320 18"
-              fill="none"
-              stroke="url(#hv-line)"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="hv-dot absolute right-0 top-[11%] size-3 -translate-y-1/2 translate-x-1/2 rounded-full bg-brass-soft shadow-[0_0_0_6px_rgb(226_201_146/0.2)]" />
-          <div className="absolute bottom-0 left-0 flex gap-4 text-[0.65rem] text-white/55">
-            <span className="flex items-center gap-1.5">
-              <span className="h-0.5 w-4 rounded bg-brass-soft" /> Con ML Global
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-0.5 w-4 rounded border-t border-dashed border-white/50" /> Sin estructura
-            </span>
-          </div>
-        </div>
+        <HeroChart />
 
         {/* Indicadores */}
         <div className="mt-5 hidden grid-cols-3 gap-2 sm:grid">
