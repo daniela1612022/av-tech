@@ -1,17 +1,17 @@
 // Todo el texto del sitio vive aquí: para cambiar un dato no hace falta
-// tocar los componentes.
+// tocar los componentes. Tono: ejecutivo, tratamiento de "usted".
 
 export const site = {
   name: "ML Global Consultores",
-  legalName: "ML Global Consultores SAS",
+  legalName: "ML Global Consultores S.A.S.",
   tagline: "Con nuestro talento, transformamos empresas",
   description:
-    "Firma boutique de consultoría contable, financiera y operativa para emprendedores, pymes y personas naturales en Colombia. Revisoría fiscal, auditoría, outsourcing contable, saneamiento de finanzas y transformación de procesos con metodologías ágiles.",
+    "Firma boutique de consultoría contable, fiscal, financiera y operativa. Revisoría fiscal, auditoría, outsourcing contable NIIF, saneamiento financiero y transformación de procesos para empresas, emprendedores y entidades financieras en Colombia.",
   url: "https://mlconsultores.co",
   location: "Colombia",
 } as const;
 
-// El formulario envía por WhatsApp si hay número; si no, por correo a `email`.
+// Canales de contacto. Los botones de WhatsApp solo aparecen si hay número.
 export const contact = {
   email: "servicioalcliente@mlconsultores.co",
   whatsapp: "", // PENDIENTE: solo dígitos con indicativo, p. ej. "573001234567"
@@ -24,52 +24,46 @@ export const contact = {
   ],
 };
 
-export function whatsappLink(message: string) {
+export const quickMessage =
+  "Buen día. Me interesa conocer los servicios de ML Global Consultores para mi organización.";
+
+export function whatsappLink(message: string = quickMessage) {
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export const navLinks = [
-  { label: "Nosotras", href: "#nosotras" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Empresas", href: "#empresas" },
-  { label: "Cómo trabajamos", href: "#metodo" },
-  { label: "Fundadoras", href: "#fundadoras" },
-] as const;
+export function mailLink(subject = "Solicitud de información", body = quickMessage) {
+  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export const valueProposition = {
-  kicker: "ML Global Consultores S.A.S",
-  title: "Con nuestro talento, transformamos empresas.",
-  body: "No somos solo contadoras: somos la socia que te organiza la casa por dentro. Te ponemos al día con la DIAN, te ordenamos la operación que te está costando plata y te enseñamos a manejar tus deudas para que puedas crecer.",
+  body: "Somos el aliado estratégico que estructura su organización desde adentro: aseguramos el cumplimiento tributario ante la DIAN, optimizamos los procesos que hoy generan pérdidas y diseñamos una estrategia financiera sólida para su crecimiento.",
   promises: [
     {
-      title: "Al día con la DIAN",
-      text: "Contabilidad, impuestos y revisoría en regla, sin sanciones ni sorpresas.",
+      title: "Cumplimiento garantizado",
+      text: "Contabilidad, impuestos y revisoría fiscal en regla, sin contingencias.",
     },
     {
-      title: "Operación en orden",
-      text: "Encontramos los procesos que te cuestan plata y los rediseñamos.",
+      title: "Eficiencia operativa",
+      text: "Identificamos las ineficiencias que impactan su rentabilidad y las corregimos.",
     },
     {
-      title: "Deudas bajo control",
-      text: "Una estrategia clara para sanear créditos y volver a crecer.",
+      title: "Solidez financiera",
+      text: "Estructuración de deuda y estrategia de crédito para crecer con respaldo.",
     },
   ],
 };
 
 export const whoWeAre =
-  "Somos Marisol y Luz Ángela Rodríguez, hermanas, con 21 años de experiencia en banca y sector real. Hemos auditado, saneado y ordenado operaciones que hoy facturan miles de millones. ML Global nace para transformar las empresas.";
+  "ML Global Consultores es una firma fundada por Marisol y Luz Ángela Rodríguez, con 21 años de trayectoria en el sector bancario y el sector real. Hemos auditado, saneado y estructurado operaciones que hoy facturan miles de millones de pesos. Nuestro propósito: transformar organizaciones con rigor técnico y visión estratégica.";
 
 export const whatWeTransform =
-  "Transformamos todo tipo de compañías que han avanzado sin estructura. Resolvemos la falta de control en sus procesos contables, operativos y de talento humano, que les hace perder dinero, tiempo y oportunidades. Implementamos reingeniería contable, digitalización de procesos y gestión efectiva de colaboradores para lograr eficiencia, cumplimiento y mejora continua.";
+  "Acompañamos a compañías que han crecido sin una estructura que las respalde. Resolvemos la falta de control en sus procesos contables, operativos y de talento humano, que se traduce en pérdida de recursos, tiempo y oportunidades de negocio. Implementamos reingeniería contable, digitalización de procesos y gestión efectiva del talento para lograr eficiencia, cumplimiento y mejora continua.";
 
 export const mission =
-  "Brindamos soluciones integrales en consultoría contable, financiera y operativa, que permiten a emprendedores, pymes y personas naturales organizar sus finanzas, cumplir con la normativa y transformar sus procesos con metodologías ágiles. Garantizamos transparencia, cumplimiento legal y decisiones financieras inteligentes para el crecimiento sostenible de nuestros clientes.";
+  "Brindar soluciones integrales de consultoría contable, financiera y operativa que permitan a empresas, emprendedores y personas naturales organizar sus finanzas, cumplir la normativa vigente y transformar sus procesos mediante metodologías ágiles, con transparencia, cumplimiento legal y decisiones financieras orientadas al crecimiento sostenible.";
 
 export const vision =
-  "Para 2029, ser la firma de consultoría boutique de referencia para pymes y emprendimientos en crecimiento, reconocida por integrar la revisoría y auditoría tradicional con transformación operativa y digital, bajo metodologías ágiles, y por sanear financieramente a más de 200 empresas y personas.";
-
-export const generalObjective =
-  "Formalizar, organizar y hacer rentable la operación financiera y operativa de nuestros clientes, a través de servicios contables certificados, consultoría operativa y asesoría financiera especializada, con una estructura sólida, ética y escalable.";
+  "En 2029, ser la firma de consultoría boutique de referencia para pymes y empresas en crecimiento, reconocida por integrar la revisoría fiscal y la auditoría tradicional con la transformación operativa y digital bajo metodologías ágiles, y por haber saneado financieramente a más de 200 empresas y personas.";
 
 export type ServiceGroup = {
   id: string;
@@ -84,19 +78,19 @@ export const serviceGroups: ServiceGroup[] = [
     id: "reingenieria",
     label: "1",
     title: "Reingeniería contable y fiscal",
-    intro: "La base: cuentas claras, firmadas y en regla.",
+    intro: "Información financiera confiable, oportuna y conforme a la normativa.",
     items: [
       {
         name: "Saneamiento y organización financiera",
-        text: "Ponemos al día lo atrasado y dejamos un orden que se sostiene.",
+        text: "Depuración de cifras, actualización de obligaciones y estructura contable sostenible.",
       },
       {
-        name: "Outsourcing contable con estándar NIIF",
-        text: "Llevamos tu contabilidad, impuestos y reportes bajo normas internacionales.",
+        name: "Outsourcing contable bajo NIIF",
+        text: "Gestión integral de contabilidad, impuestos y reportes con estándares internacionales.",
       },
       {
-        name: "Revisoría fiscal y auditoría interna y externa",
-        text: "Control independiente de cifras y cumplimiento, con firma responsable.",
+        name: "Revisoría fiscal y auditoría",
+        text: "Aseguramiento independiente, interno y externo, con dictamen y firma responsable.",
       },
     ],
   },
@@ -104,19 +98,19 @@ export const serviceGroups: ServiceGroup[] = [
     id: "operativa",
     label: "2",
     title: "Dirección operativa y eficiencia",
-    intro: "Mirar la operación completa, no solo los libros.",
+    intro: "Procesos rediseñados para reducir costos y acelerar resultados.",
     items: [
       {
-        name: "Diagnóstico y rediseño de procesos operativos",
-        text: "Detectamos reprocesos y fugas de dinero y rediseñamos el flujo.",
+        name: "Diagnóstico y rediseño de procesos",
+        text: "Levantamiento, análisis de brechas y rediseño de la cadena operativa.",
       },
       {
         name: "Implementación de metodologías ágiles",
-        text: "Scrum en tu equipo para entregar por ciclos cortos y medibles.",
+        text: "Adopción de Scrum para gestionar proyectos con entregables medibles.",
       },
       {
         name: "Digitalización y control de facturación",
-        text: "Facturación electrónica ordenada, trazable y conciliada.",
+        text: "Facturación electrónica trazable, conciliada y bajo control permanente.",
       },
     ],
   },
@@ -124,19 +118,19 @@ export const serviceGroups: ServiceGroup[] = [
     id: "blindaje",
     label: "3",
     title: "Blindaje y crecimiento",
-    intro: "Proteger lo construido y preparar el siguiente paso.",
+    intro: "Protección del patrimonio y bases sólidas para la expansión.",
     items: [
       {
-        name: "Detección de fraude interno y externo",
-        text: "Controles y análisis para encontrar y cerrar las fugas.",
+        name: "Prevención y detección de fraude",
+        text: "Controles y análisis para identificar y mitigar riesgos internos y externos.",
       },
       {
         name: "Saneamiento de créditos y cesión de activos",
-        text: "Una estrategia para ordenar obligaciones y transferir activos con respaldo.",
+        text: "Estrategia de reestructuración de pasivos y transferencia de activos con respaldo técnico.",
       },
       {
-        name: "Asesoría de créditos, deudas y gestión de talento",
-        text: "Decisiones de financiación y un equipo bien gestionado para crecer.",
+        name: "Asesoría en crédito, deuda y talento",
+        text: "Decisiones de financiación acertadas y equipos alineados con los objetivos.",
       },
     ],
   },
@@ -153,20 +147,20 @@ export const pillars: Pillar[] = [
   {
     number: "01",
     title: "Transformación financiera y estrategia",
-    audience: "Gerencia general y financiera",
+    audience: "Gerencia General y Financiera",
     items: [
       "Diagnóstico financiero y de rentabilidad por producto y canal",
-      "Diseño de modelo de costos y pricing",
+      "Diseño de modelos de costos y estrategia de precios",
       "Estructuración de portafolios: tarjetas, crédito y adquirencia",
-      "Valoración para fusión, cesión de activos y due diligence operativo",
+      "Valoración para fusiones, cesión de activos y due diligence operativo",
     ],
   },
   {
     number: "02",
     title: "Medios de pago y core bancario",
-    audience: "VP de Operaciones y Tecnología",
+    audience: "Vicepresidencias de Operaciones y Tecnología",
     items: [
-      "Implementación y estabilización de core bancario (Bantotal y otros)",
+      "Implementación y estabilización de core bancario (Bantotal, entre otros)",
       "Implementación de Bre-B, ACH, PSE y Transfiya",
       "Creación y optimización de productos de adquirencia y tarjetas",
       "Interoperabilidad con Redeban, Credibanco y redes de bajo valor",
@@ -178,23 +172,23 @@ export const pillars: Pillar[] = [
     title: "Fábrica de operaciones y eficiencia",
     audience: "Dirección de Operaciones",
     items: [
-      "Diseño e implementación de fábricas de operaciones desde cero",
+      "Diseño e implementación de fábricas de operaciones",
       "Automatización de dispersiones masivas: nóminas, subsidios y programas del Estado",
-      "Mejora de calidad de datos y contactabilidad (caso con 90 % de mejora)",
+      "Mejora de calidad de datos y contactabilidad (caso de éxito: 90 % de mejora)",
       "Reducción de tiempos de desembolso y redescuento",
-      "Implementación de gestor documental OnBase",
+      "Implementación del gestor documental OnBase",
     ],
   },
   {
     number: "04",
-    title: "Riesgo, fraude y gobierno",
+    title: "Riesgo, fraude y gobierno corporativo",
     audience: "Riesgo y Cumplimiento",
     items: [
       "Diseño de controles preventivos de riesgo operacional",
       "Modelo de gestión y analítica de fraude en medios de pago",
       "Reducción y control de partidas conciliatorias",
-      "Gobierno de proveedores y cumplimiento de SLA",
-      "Reportes regulatorios: costos a 35.000 clientes y reportes a franquicias",
+      "Gobierno de proveedores y cumplimiento de ANS",
+      "Reportes regulatorios: costeo para 35.000 clientes y reportes a franquicias",
     ],
   },
 ];
@@ -204,61 +198,44 @@ export const engagementModel = [
     step: "1",
     title: "Diagnóstico Flash",
     duration: "2 semanas",
-    text: "Te decimos cuánto estás perdiendo y dónde. Un informe concreto, con cifras y prioridades.",
+    text: "Cuantificamos las pérdidas y sus causas. Entregamos un informe ejecutivo con cifras y prioridades de acción.",
   },
   {
     step: "2",
     title: "Implementación por impacto",
     duration: "Por sprints",
-    text: "Cobramos por resultado, no por horas. Cada sprint entrega una mejora que se puede medir.",
+    text: "Honorarios ligados a resultados, no a horas. Cada sprint entrega una mejora verificable.",
   },
   {
     step: "3",
     title: "PMO y estabilización",
-    duration: "Hasta operar solo",
-    text: "Acompañamos hasta que el cambio funciona sin nosotras: te dejamos operando.",
+    duration: "Hasta la autonomía",
+    text: "Acompañamos la operación hasta que el cambio se sostiene de forma autónoma.",
   },
 ];
 
 export const commitments = [
-  {
-    value: "0",
-    label: "sanciones DIAN y JCC por manejo contable",
-    text: "Es la meta con la que llevamos la contabilidad de cada cliente.",
-  },
-  {
-    value: "100 %",
-    label: "de los proyectos integrales con Scrum",
-    text: "Entregas por sprints, con avances visibles cada pocas semanas.",
-  },
-  {
-    value: "1",
-    label: "método estandarizado para cada cliente nuevo",
-    text: "Estudio inicial, verificación de procesos y plan de trabajo desde el primer día.",
-  },
+  { value: "0", label: "sanciones DIAN y JCC por gestión contable: nuestra meta" },
+  { value: "100 %", label: "de los proyectos de consultoría bajo Scrum" },
+  { value: "1", label: "metodología estandarizada para cada nuevo cliente" },
 ];
 
-export const values = [
-  {
-    title: "Rigor técnico",
-    text: "Todo lo que firmamos es contablemente impecable.",
-  },
-  {
-    title: "Transparencia",
-    text: "Cuentas claras, sin letra pequeña.",
-  },
-  {
-    title: "Transformación real",
-    text: "No solo auditamos: mejoramos el proceso.",
-  },
+export type Value = {
+  title: string;
+  text: string;
+  icon: "shield" | "eye" | "spark" | "lock" | "bolt";
+};
+
+export const values: Value[] = [
+  { title: "Rigor técnico", text: "Todo lo que firmamos es contablemente impecable.", icon: "shield" },
+  { title: "Transparencia", text: "Información clara y completa, sin letra pequeña.", icon: "eye" },
+  { title: "Transformación real", text: "No solo auditamos: mejoramos los procesos.", icon: "spark" },
   {
     title: "Confidencialidad",
-    text: "La información financiera es sagrada.",
+    text: "La información financiera de nuestros clientes es inviolable.",
+    icon: "lock",
   },
-  {
-    title: "Pragmatismo",
-    text: "Metodología Scrum, resultados rápidos y medibles.",
-  },
+  { title: "Pragmatismo", text: "Metodología Scrum con resultados rápidos y medibles.", icon: "bolt" },
 ];
 
 export type Founder = {
@@ -278,8 +255,8 @@ export const founders: Founder[] = [
     role: "Directora de Consultoría Fiscal Internacional y Aseguramiento",
     photo: "/img/marisol.webp",
     focus:
-      "Responde por la calidad técnica de todo lo que firma la firma: contabilidad bajo NIIF, impuestos, revisoría fiscal y auditoría. Su trabajo es que cada cliente esté al día y sin sanciones.",
-    areas: ["Revisoría fiscal", "Auditoría", "NIIF", "Cumplimiento DIAN y JCC"],
+      "Lidera el área técnica contable y de aseguramiento: contabilidad bajo NIIF, gestión tributaria, revisoría fiscal y auditoría, con el objetivo de que cada cliente opere en pleno cumplimiento.",
+    areas: ["Revisoría fiscal", "Auditoría", "NIIF", "Tributaria"],
     email: "m.rodriguez@mlconsultores.co",
   },
   {
@@ -288,17 +265,17 @@ export const founders: Founder[] = [
     role: "Directora de Gestión Corporativa y Desarrollo de Negocios",
     photo: "/img/luz-angela.webp",
     focus:
-      "Lidera la transformación operativa y financiera: diagnósticos, rediseño de procesos, medios de pago, créditos y desarrollo de negocios, con proyectos gestionados por sprints.",
-    areas: ["Procesos y eficiencia", "Medios de pago", "Créditos y deudas", "Metodologías ágiles"],
+      "Lidera la transformación operativa y financiera: diagnóstico, rediseño de procesos, medios de pago, estructuración de deuda y desarrollo de negocios, con gestión de proyectos por sprints.",
+    areas: ["Procesos", "Medios de pago", "Finanzas", "Agilidad"],
     email: "l.rodriguez@mlconsultores.co",
   },
 ];
 
 export const stats = [
-  { value: "21", suffix: "años", label: "de experiencia en banca y sector real" },
+  { value: "21", suffix: "años", label: "de trayectoria en banca y sector real" },
   { value: "2", suffix: "semanas", label: "para un Diagnóstico Flash con cifras" },
   { value: "+200", suffix: "", label: "empresas y personas por sanear al 2029" },
-  { value: "0", suffix: "sanciones", label: "DIAN y JCC: la meta con cada cliente" },
+  { value: "0", suffix: "sanciones", label: "DIAN y JCC: nuestra meta con cada cliente" },
 ];
 
 export type FaqItem = {
@@ -310,51 +287,113 @@ export type FaqItem = {
 
 export const faqs: FaqItem[] = [
   {
-    question: "¿Con qué tipo de clientes trabajan?",
+    question: "¿A qué tipo de organizaciones atienden?",
     answer:
-      "Con emprendedores, pymes y personas naturales que necesitan ordenar sus finanzas, y con empresas y entidades financieras que buscan eficiencia operativa, medios de pago o control de riesgo.",
-    keywords: ["clientes", "pyme", "pymes", "empresa", "emprendedor", "persona", "quien", "quién"],
+      "Atendemos empresas en crecimiento, pymes, emprendedores y personas naturales que requieren ordenar su información financiera, así como entidades financieras que buscan eficiencia operativa, desarrollo de medios de pago o control de riesgo.",
+    keywords: ["clientes", "pyme", "pymes", "empresa", "empresas", "emprendedor", "persona", "quien", "quién", "atienden", "organizacion", "organización"],
   },
   {
-    question: "¿Qué es el Diagnóstico Flash?",
+    question: "¿En qué consiste el Diagnóstico Flash?",
     answer:
-      "Es nuestro punto de partida: en 2 semanas revisamos tu operación y tus cifras y te entregamos un informe concreto con cuánto estás perdiendo, dónde y qué priorizar.",
-    keywords: ["diagnostico", "diagnóstico", "flash", "empezar", "inicio", "primer", "paso"],
+      "Es la fase inicial de todo proyecto. Durante dos semanas analizamos su operación y sus cifras, y entregamos un informe ejecutivo que cuantifica las pérdidas, identifica sus causas y establece las prioridades de acción.",
+    keywords: ["diagnostico", "diagnóstico", "flash", "empezar", "inicio", "primer", "paso", "consiste"],
   },
   {
-    question: "¿Cómo cobran sus servicios?",
+    question: "¿Cuál es su modelo de honorarios?",
     answer:
-      "Los servicios contables recurrentes se cotizan según el tamaño de tu operación. En consultoría cobramos por impacto, no por horas: cada etapa tiene entregables y resultados medibles. Escríbenos y te enviamos una propuesta.",
-    keywords: ["precio", "precios", "costo", "cuesta", "cobran", "tarifa", "valor", "cotizacion", "cotización", "pagar"],
+      "Los servicios contables recurrentes se cotizan según el volumen y la complejidad de la operación. En consultoría, los honorarios se vinculan al impacto y no a las horas invertidas: cada etapa tiene entregables y resultados medibles. Con gusto le enviamos una propuesta.",
+    keywords: ["precio", "precios", "costo", "costos", "cuesta", "cobran", "tarifa", "honorarios", "valor", "cotizacion", "cotización", "pagar"],
   },
   {
-    question: "Estoy atrasado con la DIAN, ¿pueden ayudarme?",
+    question: "Mi empresa tiene obligaciones pendientes con la DIAN. ¿Pueden apoyarnos?",
     answer:
-      "Sí. El saneamiento y la organización financiera son parte de nuestro primer pilar: ponemos al día tu contabilidad e impuestos y dejamos un orden que se sostiene, para evitar sanciones.",
-    keywords: ["dian", "atrasado", "impuestos", "sancion", "sanción", "sanciones", "declaracion", "declaración", "renta", "iva"],
+      "Sí. El saneamiento y la organización financiera forman parte de nuestro primer pilar: actualizamos la contabilidad y las obligaciones tributarias, y dejamos una estructura sostenible que previene sanciones.",
+    keywords: ["dian", "atrasado", "pendientes", "impuestos", "sancion", "sanción", "sanciones", "declaracion", "declaración", "renta", "iva", "tributario", "tributaria"],
   },
   {
-    question: "¿Llevan la contabilidad bajo NIIF?",
+    question: "¿Prestan servicios contables bajo NIIF?",
     answer:
-      "Sí. Nuestro outsourcing contable trabaja con estándar NIIF e incluye contabilidad, impuestos y reportes. También hacemos revisoría fiscal y auditoría interna y externa.",
+      "Sí. Nuestro outsourcing contable opera bajo estándares NIIF e incluye contabilidad, impuestos y reportes. Adicionalmente, prestamos servicios de revisoría fiscal y auditoría interna y externa.",
     keywords: ["niif", "contabilidad", "contable", "outsourcing", "revisoria", "revisoría", "auditoria", "auditoría", "revisor"],
   },
   {
-    question: "¿Ayudan con deudas y créditos personales?",
+    question: "¿Asesoran en reestructuración de créditos y deudas?",
     answer:
-      "Sí. Diseñamos una estrategia para sanear, priorizar y renegociar créditos y deudas, y ofrecemos asesoría financiera personal para que vuelvas a tener el control.",
-    keywords: ["deuda", "deudas", "credito", "crédito", "creditos", "créditos", "banco", "personal", "prestamo", "préstamo"],
+      "Sí. Diseñamos estrategias para sanear, priorizar y renegociar obligaciones financieras, tanto empresariales como personales, y brindamos asesoría financiera para recuperar el control del flujo de caja.",
+    keywords: ["deuda", "deudas", "credito", "crédito", "creditos", "créditos", "banco", "personal", "prestamo", "préstamo", "reestructuracion", "reestructuración"],
   },
   {
-    question: "¿Cómo protegen la información de mi empresa?",
+    question: "¿Cómo protegen la información de nuestra organización?",
     answer:
-      "La confidencialidad es uno de nuestros valores: la información financiera es sagrada. Solo la usamos para el trabajo acordado y con acceso restringido.",
-    keywords: ["confidencial", "confidencialidad", "informacion", "información", "datos", "seguridad", "privacidad"],
+      "La confidencialidad es uno de nuestros valores esenciales. La información se utiliza exclusivamente para el alcance contratado, con acceso restringido y conforme a nuestra Política de Tratamiento de Datos Personales (Ley 1581 de 2012).",
+    keywords: ["confidencial", "confidencialidad", "informacion", "información", "datos", "seguridad", "privacidad", "proteccion", "protección"],
   },
   {
-    question: "¿Por qué trabajan con Scrum?",
+    question: "¿Por qué gestionan los proyectos con Scrum?",
     answer:
-      "Porque entrega resultados rápidos y medibles: dividimos cada proyecto en sprints cortos, con avances visibles cada pocas semanas en lugar de un informe al final.",
-    keywords: ["scrum", "agil", "ágil", "agiles", "ágiles", "sprint", "sprints", "metodologia", "metodología", "tiempo", "cuanto tarda", "cuánto"],
+      "Porque permite obtener resultados rápidos y medibles: cada proyecto se divide en sprints cortos con avances verificables, en lugar de un único informe al cierre.",
+    keywords: ["scrum", "agil", "ágil", "agiles", "ágiles", "sprint", "sprints", "metodologia", "metodología", "tiempo", "tarda", "duracion", "duración"],
   },
+];
+
+// Datos del responsable para las políticas legales (Ley 1581 de 2012).
+// PENDIENTE: completar NIT, dirección y teléfono. Las líneas vacías no se muestran.
+export const company = {
+  legalName: "ML Global Consultores S.A.S.",
+  nit: "",
+  address: "",
+  city: "Colombia",
+  phone: "",
+  privacyEmail: "servicioalcliente@mlconsultores.co",
+  policiesUpdated: "10 de diciembre de 2026",
+};
+
+export type Audience = {
+  title: string;
+  text: string;
+  icon: "rocket" | "building" | "user" | "bank";
+};
+
+export const audiences: Audience[] = [
+  {
+    title: "Emprendedores",
+    text: "Formalización desde el inicio, con contabilidad y obligaciones tributarias en regla.",
+    icon: "rocket",
+  },
+  {
+    title: "Pymes en crecimiento",
+    text: "Control de costos, procesos ordenados y una estructura preparada para escalar.",
+    icon: "building",
+  },
+  {
+    title: "Personas naturales",
+    text: "Declaraciones, planeación financiera y estrategia de reestructuración de deudas.",
+    icon: "user",
+  },
+  {
+    title: "Entidades financieras",
+    text: "Medios de pago, core bancario, fábricas de operaciones y control de fraude.",
+    icon: "bank",
+  },
+];
+
+export const marqueeItems = [
+  "Revisoría fiscal",
+  "Outsourcing contable NIIF",
+  "Auditoría interna y externa",
+  "Saneamiento financiero",
+  "Rediseño de procesos",
+  "Metodologías ágiles",
+  "Facturación electrónica",
+  "Prevención de fraude",
+  "Cesión de activos",
+  "Reestructuración de deuda",
+  "Medios de pago",
+  "Gestión del talento",
+];
+
+export const legalLinks = [
+  { label: "Política de tratamiento de datos", href: "/politica-de-datos/" },
+  { label: "Términos y condiciones", href: "/terminos/" },
+  { label: "Política de cookies", href: "/cookies/" },
 ];

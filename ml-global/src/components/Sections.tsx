@@ -1,24 +1,45 @@
 import Image from "next/image";
 import {
+  audiences,
   commitments,
   contact,
   engagementModel,
   faqs,
   founders,
+  mailLink,
+  marqueeItems,
   mission,
   pillars,
   serviceGroups,
-  site,
   stats,
   valueProposition,
   values,
   vision,
   whatWeTransform,
+  whatsappLink,
   whoWeAre,
 } from "@/content/site";
+import { OpenBookingButton } from "./BookingModal";
 import { ContactForm } from "./ContactForm";
-import { ArrowIcon, CheckIcon, GearIcon, LedgerIcon, PlusIcon, ShieldIcon } from "./Icons";
-import { Logo } from "./Logo";
+import { CountUp } from "./CountUp";
+import {
+  ArrowIcon,
+  BankIcon,
+  BoltIcon,
+  BuildingIcon,
+  CheckIcon,
+  EyeIcon,
+  GearIcon,
+  LedgerIcon,
+  LockIcon,
+  MailIcon,
+  PlusIcon,
+  RocketIcon,
+  ShieldIcon,
+  SparkIcon,
+  UserIcon,
+  WhatsAppIcon,
+} from "./Icons";
 import { OpenAssistantButton } from "./OpenAssistantButton";
 
 function Container({
@@ -28,19 +49,13 @@ function Container({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`mx-auto max-w-7xl px-6 ${className}`}>{children}</div>;
+  return <div className={`mx-auto max-w-7xl px-5 sm:px-6 ${className}`}>{children}</div>;
 }
 
-function Kicker({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <p
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] ${
-        light
-          ? "bg-white/10 text-brass-soft ring-1 ring-white/15"
-          : "bg-brass/10 text-brass ring-1 ring-brass/20"
-      }`}
-    >
-      <span className={`size-1.5 rounded-full ${light ? "bg-brass-soft" : "bg-brass"}`} />
+    <p className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent ring-1 ring-accent/25">
+      <span className="size-1.5 animate-pulse rounded-full bg-accent" />
       {children}
     </p>
   );
@@ -50,27 +65,29 @@ function Heading({
   kicker,
   title,
   intro,
-  light = false,
   center = false,
+  light = false,
 }: {
   kicker: string;
   title: React.ReactNode;
   intro?: string;
-  light?: boolean;
   center?: boolean;
+  light?: boolean;
 }) {
   return (
     <div data-reveal className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
-      <Kicker light={light}>{kicker}</Kicker>
+      <Kicker>{kicker}</Kicker>
       <h2
-        className={`mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-balance md:text-5xl ${
-          light ? "text-white" : "text-ink"
+        className={`mt-5 text-3xl font-bold leading-[1.12] tracking-tight text-balance sm:text-4xl md:text-5xl ${
+          light ? "text-white" : "text-fg"
         }`}
       >
         {title}
       </h2>
       {intro && (
-        <p className={`mt-5 text-lg leading-relaxed ${light ? "text-white/70" : "text-ink-soft"}`}>
+        <p
+          className={`mt-5 text-base leading-relaxed sm:text-lg ${light ? "text-white/75" : "text-fg-muted"}`}
+        >
           {intro}
         </p>
       )}
@@ -82,63 +99,69 @@ function Accent({ children }: { children: React.ReactNode }) {
   return <em className="text-gold font-serif font-medium italic">{children}</em>;
 }
 
+const card = "rounded-3xl bg-surface shadow-sm ring-1 ring-fg/10";
+
+/* ------------------------------------------------------------------ */
+
 export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy"
+      className="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy"
     >
-      <Image
-        src="/img/ai/hero.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[70%_center]"
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <Image
+          src="/img/ai/hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="kenburns object-cover object-[70%_center]"
+        />
+      </div>
+      {/* Capas para que el texto siempre tenga contraste sobre la foto. */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40 md:to-navy/20" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/30 to-navy/40" />
+      <div
+        aria-hidden
+        className="float-slow absolute -left-32 top-1/3 -z-10 size-96 rounded-full bg-brass/20 blur-3xl"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/85 to-navy/20" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-transparent to-transparent" />
 
-      <Container className="w-full pb-16 pt-36 md:pb-24">
+      <Container className="w-full pb-14 pt-32 sm:pb-20 md:pb-24">
         <div className="max-w-3xl">
-          <div className="rise">
-            <Kicker light>Firma boutique de consultoría · Colombia</Kicker>
-          </div>
-          <h1 className="rise mt-7 text-5xl font-bold leading-[1.02] tracking-tight text-white [animation-delay:100ms] md:text-7xl">
+          <p className="rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brass-soft ring-1 ring-white/15 backdrop-blur sm:text-xs">
+            <span className="size-1.5 animate-pulse rounded-full bg-brass-soft" />
+            Consultoría contable, fiscal y financiera
+          </p>
+          <h1 className="rise mt-6 text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white [animation-delay:100ms] sm:text-6xl md:text-7xl">
             Con nuestro talento, <Accent>transformamos</Accent> empresas.
           </h1>
-          <p className="rise mt-7 max-w-2xl text-lg leading-relaxed text-white/75 [animation-delay:200ms] md:text-xl">
+          <p className="rise mt-6 max-w-2xl text-base leading-relaxed text-white/80 [animation-delay:200ms] sm:text-lg md:text-xl">
             {valueProposition.body}
           </p>
-          <div className="rise mt-10 flex flex-wrap gap-4 [animation-delay:300ms]">
-            <a
-              href="#contacto"
-              className="group inline-flex items-center gap-2 rounded-full bg-brass px-7 py-4 font-semibold text-navy shadow-lg shadow-brass/20 transition hover:bg-brass-soft"
-            >
-              Agenda tu Diagnóstico Flash
-              <ArrowIcon className="size-5 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#servicios"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/10"
-            >
-              Ver servicios
+          <div className="rise mt-9 flex flex-col gap-3 [animation-delay:300ms] sm:flex-row sm:flex-wrap sm:gap-4">
+            <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-gold px-7 py-4">
+              Agendar Diagnóstico Flash <ArrowIcon className="btn-arrow size-5" />
+            </OpenBookingButton>
+            <a href="#servicios" className="btn btn-glass px-7 py-4">
+              Conocer servicios
             </a>
           </div>
         </div>
 
-        <ul className="rise mt-16 grid gap-3 [animation-delay:450ms] md:grid-cols-3">
-          {valueProposition.promises.map((promise) => (
+        <ul className="mt-14 grid gap-3 md:grid-cols-3">
+          {valueProposition.promises.map((promise, i) => (
             <li
               key={promise.title}
-              className="flex gap-4 rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10 backdrop-blur-md"
+              className="rise card-shine flex gap-4 rounded-2xl bg-white/[0.08] p-5 ring-1 ring-white/15 backdrop-blur-md transition hover:bg-white/[0.12]"
+              style={{ animationDelay: `${450 + i * 120}ms` }}
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brass/20 text-brass-soft">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brass/25 text-brass-soft">
                 <CheckIcon className="size-4" />
               </span>
               <div>
                 <p className="font-semibold text-white">{promise.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/60">{promise.text}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/70">{promise.text}</p>
               </div>
             </li>
           ))}
@@ -150,24 +173,46 @@ export function Hero() {
 
 export function Stats() {
   return (
-    <section className="border-y border-white/10 bg-navy-light py-12">
+    <section className="on-dark border-y border-white/10 bg-navy-light py-12">
       <Container>
-        <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {stats.map((stat, i) => (
-            <div key={stat.label} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+            <div key={stat.label} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="text-gold text-4xl font-bold md:text-5xl">{stat.value}</span>
+                <CountUp value={stat.value} className="text-gold text-4xl font-bold md:text-5xl" />
                 {stat.suffix && (
-                  <span className="ml-2 text-sm font-semibold text-white/80">{stat.suffix}</span>
+                  <span className="ml-2 text-sm font-semibold text-white/85">{stat.suffix}</span>
                 )}
-                <p className="mt-2 text-sm leading-snug text-white/55">{stat.label}</p>
+                <p className="mt-2 text-sm leading-snug text-white/65">{stat.label}</p>
               </dd>
             </div>
           ))}
         </dl>
       </Container>
     </section>
+  );
+}
+
+export function Marquee() {
+  const items = [...marqueeItems, ...marqueeItems];
+  return (
+    <div
+      className="marquee-wrap overflow-hidden border-b border-fg/10 bg-page-alt py-5"
+      aria-hidden
+    >
+      <div className="marquee flex w-max gap-10">
+        {items.map((item, i) => (
+          <span
+            key={i}
+            className="flex items-center gap-10 whitespace-nowrap text-sm font-semibold text-fg-muted"
+          >
+            {item}
+            <span className="size-1.5 rotate-45 bg-brass" />
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -179,69 +224,115 @@ const serviceVisuals = [
 
 export function Services() {
   return (
-    <section id="servicios" className="py-24 md:py-32">
+    <section id="servicios" className="py-20 md:py-32">
       <Container>
         <Heading
           center
-          kicker="Nuestros servicios"
+          kicker="Servicios"
           title={
             <>
-              Tres pilares para <Accent>ordenar, mejorar y proteger</Accent> tu empresa
+              Tres pilares para <Accent>ordenar, optimizar y proteger</Accent> su organización
             </>
           }
-          intro="Empezamos donde está el problema: cifras atrasadas, procesos que cuestan plata o riesgos y deudas que no dejan crecer."
+          intro="Intervenimos donde se origina el problema: información financiera desactualizada, procesos que generan sobrecostos o riesgos que limitan el crecimiento."
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {serviceGroups.map((group, i) => {
             const { image, Icon } = serviceVisuals[i];
             return (
               <article
                 key={group.id}
                 data-reveal
-                style={{ transitionDelay: `${i * 100}ms` }}
-                className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-navy/10"
+                style={{ transitionDelay: `${i * 110}ms` }}
+                className={`${card} card-shine group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-navy/15 ${
+                  i === 2 ? "md:col-span-2 lg:col-span-1" : ""
+                }`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={image}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 33vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
-                  <span className="absolute bottom-5 left-6 grid size-12 place-items-center rounded-2xl bg-white/15 text-brass-soft ring-1 ring-white/25 backdrop-blur-md">
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent" />
+                  <span className="absolute bottom-5 left-6 grid size-12 place-items-center rounded-2xl bg-white/15 text-brass-soft ring-1 ring-white/25 backdrop-blur-md transition group-hover:rotate-6 group-hover:scale-110">
                     <Icon />
                   </span>
-                  <span className="absolute right-6 top-5 rounded-full bg-navy/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                  <span className="absolute right-5 top-5 rounded-full bg-navy/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                     Pilar {group.label}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <h3 className="text-2xl font-bold tracking-tight">{group.title}</h3>
-                  <p className="mt-2 text-ink-soft">{group.intro}</p>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{group.title}</h3>
+                  <p className="mt-2 text-fg-muted">{group.intro}</p>
                   <ul className="mt-6 space-y-4">
                     {group.items.map((item) => (
                       <li key={item.name} className="flex gap-3">
-                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brass/15 text-brass">
+                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                           <CheckIcon className="size-3.5" />
                         </span>
                         <div>
                           <p className="font-semibold leading-snug">{item.name}</p>
-                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.text}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-fg-muted">{item.text}</p>
                         </div>
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href="#contacto"
-                    className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-navy"
-                  >
-                    Quiero este servicio
-                    <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  <div className="mt-auto pt-8">
+                    <OpenBookingButton
+                      topic={group.title}
+                      className="btn btn-dark w-full px-5 py-3 text-sm"
+                    >
+                      Solicitar asesoría <ArrowIcon className="btn-arrow size-4" />
+                    </OpenBookingButton>
+                  </div>
                 </div>
+              </article>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+const audienceIcons = {
+  rocket: RocketIcon,
+  building: BuildingIcon,
+  user: UserIcon,
+  bank: BankIcon,
+};
+
+export function Audiences() {
+  return (
+    <section className="bg-page-alt py-20 md:py-28">
+      <Container>
+        <Heading
+          kicker="A quién acompañamos"
+          title={
+            <>
+              Soluciones a la medida de <Accent>cada etapa</Accent>
+            </>
+          }
+        />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {audiences.map((a, i) => {
+            const Icon = audienceIcons[a.icon];
+            return (
+              <article
+                key={a.title}
+                data-reveal="zoom"
+                style={{ transitionDelay: `${i * 90}ms` }}
+                className={`${card} group p-7 transition duration-300 hover:-translate-y-1.5 hover:ring-accent/40`}
+              >
+                <span className="grid size-14 place-items-center rounded-2xl bg-navy dark:bg-brass dark:text-navy text-brass-soft transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-110">
+                  <Icon />
+                </span>
+                <h3 className="mt-6 text-lg font-bold">{a.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{a.text}</p>
               </article>
             );
           })}
@@ -254,23 +345,23 @@ export function Services() {
 const transformRows = [
   { problem: "Contabilidad sin control", solution: "Reingeniería contable" },
   { problem: "Procesos manuales y lentos", solution: "Digitalización de procesos" },
-  { problem: "Equipos sin rumbo", solution: "Gestión efectiva de colaboradores" },
+  { problem: "Equipos sin dirección", solution: "Gestión efectiva del talento" },
 ];
 
 export function Transform() {
   return (
-    <section className="bg-paper-deep py-24 md:py-32">
-      <Container className="grid gap-14 lg:grid-cols-2 lg:items-center">
+    <section className="py-20 md:py-32">
+      <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-14">
         <div>
           <Heading
-            kicker="¿Qué transformamos?"
+            kicker="Qué transformamos"
             title={
               <>
-                Empresas que crecieron rápido, pero <Accent>sin estructura</Accent>
+                Organizaciones que crecieron, pero <Accent>sin estructura</Accent>
               </>
             }
           />
-          <p data-reveal className="mt-6 text-lg leading-relaxed text-ink-soft">
+          <p data-reveal className="mt-6 text-base leading-relaxed text-fg-muted sm:text-lg">
             {whatWeTransform}
           </p>
         </div>
@@ -278,20 +369,20 @@ export function Transform() {
           {transformRows.map((row, i) => (
             <li
               key={row.problem}
-              data-reveal
-              style={{ transitionDelay: `${i * 120}ms` }}
-              className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5"
+              data-reveal="right"
+              style={{ transitionDelay: `${i * 130}ms` }}
+              className={`${card} group grid grid-cols-1 items-center gap-3 p-5 transition hover:ring-accent/40 sm:grid-cols-[1fr_auto_1fr] sm:gap-4`}
             >
-              <span className="text-sm text-ink-soft line-through decoration-brass/60">
+              <span className="text-sm text-fg-muted line-through decoration-brass/70">
                 {row.problem}
               </span>
-              <span className="grid size-9 place-items-center rounded-full bg-navy text-brass-soft">
+              <span className="hidden size-9 place-items-center rounded-full bg-navy dark:bg-brass dark:text-navy text-brass-soft transition group-hover:translate-x-1 sm:grid">
                 <ArrowIcon className="size-4" />
               </span>
               <span className="font-semibold">{row.solution}</span>
             </li>
           ))}
-          <li data-reveal className="pt-2 text-sm text-ink-soft">
+          <li data-reveal className="pt-2 text-sm font-medium text-accent">
             Resultado: eficiencia, cumplimiento y mejora continua.
           </li>
         </ul>
@@ -302,50 +393,51 @@ export function Transform() {
 
 export function Method() {
   return (
-    <section id="metodo" className="py-24 md:py-32">
+    <section id="metodo" className="bg-page-alt py-20 md:py-32">
       <Container>
         <Heading
           center
-          kicker="Cómo trabajamos"
+          kicker="Metodología"
           title={
             <>
-              Dejas de competir con contadores. <Accent>Compites con consultoras.</Accent>
+              Más que contabilidad: <Accent>consultoría de alto impacto</Accent>
             </>
           }
-          intro="Un modelo por etapas con metodología Scrum: sabes qué recibes, cuándo y qué impacto tiene."
+          intro="Un modelo por etapas con metodología Scrum: usted conoce desde el inicio los entregables, los plazos y el impacto esperado."
         />
-        <ol className="relative mt-16 grid gap-6 md:grid-cols-3">
+        <ol className="relative mt-14 grid gap-6 md:mt-16 md:grid-cols-3">
           <span
             aria-hidden
-            className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-gradient-to-r from-transparent via-brass/50 to-transparent md:block"
+            className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-gradient-to-r from-transparent via-brass to-transparent md:block"
           />
           {engagementModel.map((stage, i) => (
             <li
               key={stage.step}
               data-reveal
-              style={{ transitionDelay: `${i * 120}ms` }}
-              className="relative rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5"
+              style={{ transitionDelay: `${i * 140}ms` }}
+              className={`${card} group relative p-8 text-center transition hover:-translate-y-1.5`}
             >
-              <span className="mx-auto grid size-20 place-items-center rounded-full bg-navy text-3xl font-bold text-brass-soft ring-8 ring-paper">
+              <span className="mx-auto grid size-20 place-items-center rounded-full bg-navy dark:bg-brass dark:text-navy text-3xl font-bold text-brass-soft ring-8 ring-page-alt transition duration-500 group-hover:rotate-[360deg]">
                 {stage.step}
               </span>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                 {stage.duration}
               </p>
               <h3 className="mt-2 text-xl font-bold">{stage.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink-soft">{stage.text}</p>
+              <p className="mt-3 leading-relaxed text-fg-muted">{stage.text}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {commitments.map((item) => (
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {commitments.map((item, i) => (
             <div
               key={item.label}
               data-reveal
-              className="flex items-center gap-4 rounded-2xl bg-paper-deep p-5"
+              style={{ transitionDelay: `${i * 90}ms` }}
+              className="flex items-center gap-4 rounded-2xl bg-surface p-5 ring-1 ring-fg/10"
             >
-              <span className="text-3xl font-bold text-navy">{item.value}</span>
-              <span className="text-sm leading-snug text-ink-soft">{item.label}</span>
+              <span className="shrink-0 whitespace-nowrap text-3xl font-bold text-accent">{item.value}</span>
+              <span className="text-sm leading-snug text-fg-muted">{item.label}</span>
             </div>
           ))}
         </div>
@@ -356,15 +448,18 @@ export function Method() {
 
 export function Specialized() {
   return (
-    <section id="empresas" className="relative isolate overflow-hidden bg-navy py-24 md:py-32">
+    <section
+      id="empresas"
+      className="on-dark relative isolate overflow-hidden bg-navy py-20 md:py-32"
+    >
       <Image
         src="/img/ai/especializada.webp"
         alt=""
         fill
         sizes="100vw"
-        className="-z-20 object-cover opacity-25"
+        className="kenburns -z-20 object-cover opacity-25"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy via-navy/80 to-navy" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy via-navy/85 to-navy" />
       <Container>
         <Heading
           light
@@ -374,29 +469,31 @@ export function Specialized() {
               Para entidades financieras y <Accent>operaciones de alto volumen</Accent>
             </>
           }
-          intro="Experiencia en banca, medios de pago y operaciones masivas, organizada según el área que tiene el problema."
+          intro="Experiencia en banca, medios de pago y operaciones masivas, organizada según el área responsable."
         />
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-4 md:mt-14 md:grid-cols-2 md:gap-5">
           {pillars.map((pillar, i) => (
             <details
               key={pillar.number}
               data-reveal
-              style={{ transitionDelay: `${i * 80}ms` }}
-              className="group rounded-3xl bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-md transition open:bg-white/[0.1]"
+              style={{ transitionDelay: `${i * 90}ms` }}
+              className="group rounded-3xl bg-white/[0.07] ring-1 ring-white/15 backdrop-blur-md transition open:bg-white/[0.11] hover:ring-brass-soft/50"
             >
-              <summary className="flex cursor-pointer items-start gap-5 p-7">
+              <summary className="flex cursor-pointer items-start gap-4 p-6 sm:gap-5 sm:p-7">
                 <span className="text-gold text-3xl font-bold">{pillar.number}</span>
                 <span className="flex-1">
-                  <span className="block text-xl font-bold text-white">{pillar.title}</span>
-                  <span className="mt-1 block text-sm text-white/55">Para {pillar.audience}</span>
+                  <span className="block text-lg font-bold text-white sm:text-xl">
+                    {pillar.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-white/65">Para {pillar.audience}</span>
                 </span>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition group-open:rotate-45">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition duration-300 group-open:rotate-45 group-open:bg-brass group-open:text-navy">
                   <PlusIcon className="size-4" />
                 </span>
               </summary>
-              <ul className="space-y-3 px-7 pb-7 pl-[4.75rem]">
+              <ul className="space-y-3 px-6 pb-7 sm:pl-[4.75rem] sm:pr-7">
                 {pillar.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-white/75">
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-white/80">
                     <CheckIcon className="mt-0.5 size-4 shrink-0 text-brass-soft" />
                     {item}
                   </li>
@@ -405,6 +502,14 @@ export function Specialized() {
             </details>
           ))}
         </div>
+        <div data-reveal className="mt-10 text-center">
+          <OpenBookingButton
+            topic="Línea especializada para entidades financieras"
+            className="btn btn-gold px-7 py-4"
+          >
+            Agendar reunión ejecutiva <ArrowIcon className="btn-arrow size-5" />
+          </OpenBookingButton>
+        </div>
       </Container>
     </section>
   );
@@ -412,79 +517,82 @@ export function Specialized() {
 
 export function About() {
   return (
-    <section id="nosotras" className="py-24 md:py-32">
+    <section id="nosotras" className="py-20 md:py-32">
       <Container>
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          <div data-reveal className="relative">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+          <div data-reveal="left" className="relative">
             <Image
               src="/img/socias.webp"
               alt="Marisol y Luz Ángela Rodríguez, socias fundadoras de ML Global Consultores"
               width={1038}
               height={678}
-              className="w-full rounded-3xl object-cover shadow-2xl shadow-navy/15"
+              className="w-full rounded-3xl object-cover shadow-2xl shadow-navy/20"
             />
-            <div className="absolute -bottom-6 right-6 rounded-2xl bg-navy px-6 py-4 text-white shadow-xl">
-              <p className="text-gold text-3xl font-bold">21 años</p>
-              <p className="text-sm text-white/70">en banca y sector real</p>
+            <div className="on-dark glow-border absolute -bottom-6 right-4 rounded-2xl bg-navy px-5 py-4 text-white shadow-xl sm:right-6 sm:px-6">
+              <p className="text-gold text-2xl font-bold sm:text-3xl">21 años</p>
+              <p className="text-xs text-white/75 sm:text-sm">en banca y sector real</p>
             </div>
           </div>
-          <div>
+          <div className="pt-4 lg:pt-0">
             <Heading
-              kicker="Quiénes somos"
+              kicker="La firma"
               title={
                 <>
-                  Dos hermanas, <Accent>un mismo estándar</Accent>
+                  Experiencia directiva, <Accent>un mismo estándar</Accent>
                 </>
               }
             />
-            <p data-reveal className="mt-6 text-lg leading-relaxed text-ink-soft">
+            <p data-reveal className="mt-6 text-base leading-relaxed text-fg-muted sm:text-lg">
               {whoWeAre}
             </p>
-            <ul data-reveal className="mt-8 flex flex-wrap gap-2">
-              {values.map((value) => (
-                <li
-                  key={value.title}
-                  title={value.text}
-                  className="rounded-full bg-white px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-black/5"
-                >
-                  {value.title}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
-        <div className="mt-24 grid gap-6 md:grid-cols-2">
+        <div className="mt-20 grid gap-6 md:grid-cols-2">
           {founders.map((founder, i) => (
             <article
               key={founder.name}
               data-reveal
-              style={{ transitionDelay: `${i * 100}ms` }}
-              className="grid overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 sm:grid-cols-[2fr_3fr]"
+              style={{ transitionDelay: `${i * 120}ms` }}
+              className={`${card} card-shine group p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-8`}
             >
-              <div className="relative min-h-80">
-                <Image
-                  src={founder.photo}
-                  alt={`${founder.name}, ${founder.profession}`}
-                  fill
-                  sizes="(min-width: 768px) 20vw, 100vw"
-                  className="object-cover object-top"
-                />
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl ring-4 ring-accent/30 transition duration-300 group-hover:ring-accent/60 sm:size-32">
+                  <Image
+                    src={founder.photo}
+                    alt={`${founder.name}, ${founder.profession}`}
+                    fill
+                    sizes="128px"
+                    className="object-cover object-top transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                    {founder.profession}
+                  </p>
+                  <h3 className="mt-1.5 text-xl font-bold leading-tight sm:text-2xl">
+                    {founder.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-fg-muted">{founder.role}</p>
+                </div>
               </div>
-              <div className="flex flex-col p-7 md:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">
-                  {founder.profession}
-                </p>
-                <h3 className="mt-2 text-2xl font-bold leading-tight">{founder.name}</h3>
-                <p className="mt-1 text-sm text-ink-soft">{founder.role}</p>
-                <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">{founder.focus}</p>
-                <a
-                  href={`mailto:${founder.email}`}
-                  className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-navy hover:text-brass"
-                >
-                  {founder.email}
-                </a>
-              </div>
+              <p className="mt-6 text-[0.95rem] leading-relaxed text-fg-muted">{founder.focus}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {founder.areas.map((area) => (
+                  <li
+                    key={area}
+                    className="rounded-full bg-page px-3 py-1 text-xs font-medium ring-1 ring-fg/10"
+                  >
+                    {area}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`mailto:${founder.email}`}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+              >
+                <MailIcon className="size-4" /> {founder.email}
+              </a>
             </article>
           ))}
         </div>
@@ -493,16 +601,17 @@ export function About() {
           {[
             { title: "Misión", text: mission },
             { title: "Visión 2029", text: vision },
-          ].map((item) => (
+          ].map((item, i) => (
             <article
               key={item.title}
               data-reveal
-              className="rounded-3xl bg-navy p-8 text-white md:p-10"
+              style={{ transitionDelay: `${i * 120}ms` }}
+              className="on-dark rounded-3xl bg-navy p-7 text-white ring-1 ring-white/10 sm:p-10"
             >
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brass-soft">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-soft">
                 {item.title}
               </h3>
-              <p className="mt-4 leading-relaxed text-white/80">{item.text}</p>
+              <p className="mt-4 leading-relaxed text-white/85">{item.text}</p>
             </article>
           ))}
         </div>
@@ -511,23 +620,67 @@ export function About() {
   );
 }
 
+const valueIcons = {
+  shield: ShieldIcon,
+  eye: EyeIcon,
+  spark: SparkIcon,
+  lock: LockIcon,
+  bolt: BoltIcon,
+};
+
+export function Values() {
+  return (
+    <section className="bg-page-alt py-20 md:py-28">
+      <Container>
+        <Heading
+          center
+          kicker="Valores corporativos"
+          title={
+            <>
+              Principios que <Accent>no negociamos</Accent>
+            </>
+          }
+        />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {values.map((value, i) => {
+            const Icon = valueIcons[value.icon];
+            return (
+              <div
+                key={value.title}
+                data-reveal="zoom"
+                style={{ transitionDelay: `${i * 80}ms` }}
+                className={`${card} group p-6 text-center transition duration-300 hover:-translate-y-1.5 hover:ring-accent/40`}
+              >
+                <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent/15 text-accent transition duration-300 group-hover:scale-110">
+                  <Icon />
+                </span>
+                <h3 className="mt-4 font-bold">{value.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{value.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export function Faq() {
   return (
-    <section id="faq" className="bg-paper-deep py-24 md:py-32">
-      <Container className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">
-        <div>
+    <section id="faq" className="py-20 md:py-32">
+      <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading
             kicker="Preguntas frecuentes"
             title={
               <>
-                Resolvemos tus dudas <Accent>antes de empezar</Accent>
+                Respuestas claras <Accent>antes de iniciar</Accent>
               </>
             }
-            intro="Si no encuentras lo que buscas, pregúntale a nuestro asistente o escríbenos directamente."
+            intro="Si no encuentra la información que busca, consulte a nuestro asistente o contáctenos directamente."
           />
-          <OpenAssistantButton className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3.5 font-semibold text-white transition hover:bg-navy-light">
-            Hablar con el asistente
-            <ArrowIcon className="size-4" />
+          <OpenAssistantButton className="btn btn-dark mt-8 px-6 py-3.5">
+            Consultar al asistente <ArrowIcon className="btn-arrow size-4" />
           </OpenAssistantButton>
         </div>
         <div className="space-y-3">
@@ -536,15 +689,15 @@ export function Faq() {
               key={faq.question}
               data-reveal
               style={{ transitionDelay: `${i * 50}ms` }}
-              className="group rounded-2xl bg-white shadow-sm ring-1 ring-black/5 open:shadow-md"
+              className="group rounded-2xl bg-surface ring-1 ring-fg/10 transition open:shadow-lg open:ring-accent/30"
             >
-              <summary className="flex cursor-pointer items-center justify-between gap-4 p-6 font-semibold">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 font-semibold sm:p-6">
                 {faq.question}
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-navy transition group-open:rotate-45 group-open:bg-brass group-open:text-navy">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-page text-fg transition duration-300 group-open:rotate-45 group-open:bg-brass group-open:text-navy">
                   <PlusIcon className="size-4" />
                 </span>
               </summary>
-              <p className="-mt-1 px-6 pb-6 leading-relaxed text-ink-soft">{faq.answer}</p>
+              <p className="-mt-1 px-5 pb-6 leading-relaxed text-fg-muted sm:px-6">{faq.answer}</p>
             </details>
           ))}
         </div>
@@ -555,29 +708,41 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="px-6 py-16">
+    <section className="px-5 pb-8 sm:px-6">
       <div
-        data-reveal
-        className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy px-8 py-16 text-center md:px-16 md:py-20"
+        data-reveal="zoom"
+        className="on-dark relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center sm:px-10 md:px-16 md:py-20"
       >
         <Image
           src="/img/ai/hero.webp"
           alt=""
           fill
           sizes="100vw"
-          className="-z-20 object-cover opacity-30"
+          className="kenburns -z-20 object-cover opacity-30"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/90 to-navy/60" />
-        <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight text-white md:text-5xl">
-          En 2 semanas sabrás <Accent>cuánto estás perdiendo</Accent> y cómo recuperarlo.
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/90 to-navy/70" />
+        <div
+          aria-hidden
+          className="float-slow absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-brass/25 blur-3xl"
+        />
+        <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+          En dos semanas conocerá <Accent>cuánto está perdiendo</Accent> y cómo recuperarlo.
         </h2>
-        <a
-          href="#contacto"
-          className="group mt-10 inline-flex items-center gap-2 rounded-full bg-brass px-8 py-4 font-semibold text-navy transition hover:bg-brass-soft"
-        >
-          Quiero mi Diagnóstico Flash
-          <ArrowIcon className="size-5 transition-transform group-hover:translate-x-1" />
-        </a>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-gold px-8 py-4">
+            Agendar Diagnóstico Flash <ArrowIcon className="btn-arrow size-5" />
+          </OpenBookingButton>
+          {contact.whatsapp && (
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-glass px-8 py-4"
+            >
+              <WhatsAppIcon className="size-5 text-whatsapp" /> Escribir por WhatsApp
+            </a>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -585,19 +750,39 @@ export function FinalCta() {
 
 export function Contact() {
   return (
-    <section id="contacto" className="py-24 md:py-32">
-      <Container className="grid gap-14 lg:grid-cols-2">
+    <section id="contacto" className="py-20 md:py-32">
+      <Container className="grid gap-12 lg:grid-cols-2 lg:gap-14">
         <div>
           <Heading
             kicker="Contacto"
             title={
               <>
-                Empieza con un <Accent>diagnóstico</Accent>
+                Conversemos sobre <Accent>su organización</Accent>
               </>
             }
-            intro="Cuéntanos qué te preocupa: impuestos atrasados, una operación que no rinde o deudas que pesan. Te respondemos con el siguiente paso concreto."
+            intro="Cuéntenos su situación actual: obligaciones tributarias pendientes, procesos poco eficientes o pasivos que requieren reestructuración. Le responderemos con una propuesta de siguiente paso."
           />
-          <dl data-reveal className="mt-10 grid gap-4 sm:grid-cols-2">
+
+          <div data-reveal className="mt-8 grid gap-3 sm:grid-cols-2">
+            <OpenBookingButton className="btn btn-gold px-5 py-3.5">
+              Agendar asesoría <ArrowIcon className="btn-arrow size-4" />
+            </OpenBookingButton>
+            <a href={mailLink()} className="btn btn-dark px-5 py-3.5">
+              <MailIcon className="size-5" /> Escribir un correo
+            </a>
+            {contact.whatsapp && (
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn bg-whatsapp px-5 py-3.5 text-white sm:col-span-2"
+              >
+                <WhatsAppIcon className="size-5" /> WhatsApp {contact.whatsappDisplay}
+              </a>
+            )}
+          </div>
+
+          <dl data-reveal className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
               ...founders.map((f) => ({
                 label: f.name.split(" ").slice(0, 2).join(" "),
@@ -605,14 +790,11 @@ export function Contact() {
               })),
               ...contact.directory,
             ].map((entry) => (
-              <div
-                key={entry.email}
-                className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5"
-              >
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">
+              <div key={entry.email} className="rounded-2xl bg-surface p-4 ring-1 ring-fg/10">
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
                   {entry.label}
                 </dt>
-                <dd className="mt-1 truncate text-sm">
+                <dd className="mt-1 break-all text-sm">
                   <a href={`mailto:${entry.email}`} className="hover:underline">
                     {entry.email}
                   </a>
@@ -621,23 +803,10 @@ export function Contact() {
             ))}
           </dl>
         </div>
-        <div data-reveal>
+        <div data-reveal="right">
           <ContactForm />
         </div>
       </Container>
     </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className="bg-navy pb-28 pt-14 text-white/60 md:pb-14">
-      <Container className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <Logo className="h-14 w-auto" />
-        <p className="text-sm">
-          © {new Date().getFullYear()} {site.legalName} · {site.location}
-        </p>
-      </Container>
-    </footer>
   );
 }

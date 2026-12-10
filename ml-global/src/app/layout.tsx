@@ -1,5 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Assistant } from "@/components/Assistant";
+import { BookingModal } from "@/components/BookingModal";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { QuickContact } from "@/components/QuickContact";
+import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -11,7 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
+  title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   metadataBase: new URL(site.url),
   openGraph: {
@@ -25,16 +33,31 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b1b2e",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${jakarta.variable} ${fraunces.variable} antialiased`}>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${fraunces.variable} antialiased`}
+    >
       <head>
-        {/* Las animaciones de aparición solo se activan si hay JavaScript. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        {/* Aplica el tema antes de pintar para evitar parpadeos. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <ScrollProgress />
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <QuickContact />
+        <Assistant />
+        <BookingModal />
+        <RevealObserver />
+      </body>
     </html>
   );
 }

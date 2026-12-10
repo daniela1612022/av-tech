@@ -1,46 +1,82 @@
 @import "tailwindcss";
 
+/* Colores fijos de marca (secciones oscuras, botones). */
 :root {
-  --paper: #f7f5f0;
-  --paper-deep: #eeeae1;
-  --ink: #0e1a28;
-  --ink-soft: #4a5868;
   --navy: #0b1b2e;
   --navy-light: #142a44;
   --brass: #b8914f;
   --brass-soft: #e2c992;
+  --whatsapp: #1fa855;
+}
+
+/* Colores que cambian con el tema. Claro por defecto. */
+:root {
+  --page: #f7f5f0;
+  --page-alt: #eeeae1;
+  --surface: #ffffff;
+  --fg: #0e1a28;
+  --fg-muted: #4a5868;
+  /* Dorado oscuro: legible sobre fondos claros (contraste > 4.5:1). */
+  --accent: #80612a;
+  --gold-grad: linear-gradient(100deg, #8f6a2b 0%, #b8914f 50%, #7a5a22 100%);
+  color-scheme: light;
+}
+.dark {
+  --page: #0a1624;
+  --page-alt: #0f1f33;
+  --surface: #13263c;
+  --fg: #eef1f5;
+  --fg-muted: #a6b2c1;
+  --accent: #e2c992;
+  --gold-grad: linear-gradient(100deg, #f3dfae 0%, #d6b06a 50%, #f0d79f 100%);
+  color-scheme: dark;
+}
+/* Dentro de secciones siempre oscuras, el dorado siempre es claro. */
+.on-dark {
+  --accent: #e2c992;
+  --gold-grad: linear-gradient(100deg, #f3dfae 0%, #d6b06a 50%, #f0d79f 100%);
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
+  --color-page: var(--page);
+  --color-page-alt: var(--page-alt);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
   --color-navy: var(--navy);
   --color-navy-light: var(--navy-light);
   --color-brass: var(--brass);
   --color-brass-soft: var(--brass-soft);
+  --color-whatsapp: var(--whatsapp);
   --font-sans: var(--font-jakarta);
   --font-serif: var(--font-fraunces);
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--fg);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
 }
 
 ::selection {
   background: var(--brass-soft);
-  color: var(--ink);
+  color: var(--navy);
 }
 
 .text-gold {
-  background: linear-gradient(100deg, #f3dfae 0%, #c9a05a 45%, #f0d79f 100%);
+  background-image: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -105,4 +141,258 @@ details > summary::-webkit-details-marker {
     transform: none;
     transition: none;
   }
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--brass-soft);
+  outline-offset: 3px;
+}
+/* Brillo que cruza el botón al pasar el cursor. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+.btn-gold {
+  color: var(--navy);
+  background: linear-gradient(135deg, #f1dba4 0%, #c9a05a 48%, #a9823f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 10px 30px -10px rgb(184 145 79 / 0.7);
+}
+.btn-gold:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 18px 40px -12px rgb(184 145 79 / 0.85);
+}
+.btn-glass {
+  color: white;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(10px);
+}
+.btn-glass:hover {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 201 146 / 0.7),
+    0 0 30px -8px rgb(226 201 146 / 0.5);
+}
+.btn-dark {
+  color: white;
+  background: linear-gradient(135deg, var(--navy-light), var(--navy));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 10px 30px -12px rgb(11 27 46 / 0.6);
+}
+.btn-dark:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(226 201 146 / 0.5),
+    0 18px 40px -14px rgb(11 27 46 / 0.7);
+}
+.btn .btn-arrow {
+  transition: transform 0.25s ease;
+}
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
+}
+.kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, -40px);
+  }
+}
+.float-slow {
+  animation: float 14s ease-in-out infinite;
+}
+.float-slower {
+  animation: float 20s ease-in-out infinite reverse;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer-text {
+  to {
+    background-position: 200% center;
+  }
+}
+.text-gold {
+  background-size: 200% auto;
+  animation: shimmer-text 6s linear infinite;
+}
+
+@keyframes spin-border {
+  to {
+    --angle: 360deg;
+  }
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+/* Borde dorado animado para tarjetas destacadas. */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), transparent 60%, #e2c992, #b8914f, transparent 90%);
+  animation: spin-border 6s linear infinite;
+}
+
+/* Tarjeta con brillo diagonal al pasar el cursor. */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 1s ease;
+}
+.card-shine:hover::after {
+  transform: translateX(130%);
+}
+
+/* Variantes de aparición: data-reveal="left" | "right" | "zoom". */
+.js [data-reveal="left"] {
+  transform: translateX(-40px);
+}
+.js [data-reveal="right"] {
+  transform: translateX(40px);
+}
+.js [data-reveal="zoom"] {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .float-slow,
+  .float-slower,
+  .marquee,
+  .text-gold,
+  .glow-border::before {
+    animation: none;
+  }
+  .btn,
+  .btn::after,
+  .card-shine::after {
+    transition: none;
+  }
+}
+
+/* En modo oscuro el botón oscuro pasa a contorno dorado para no perderse en el fondo. */
+.dark .btn-dark {
+  color: var(--fg);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(226 201 146 / 0.55);
+}
+.dark .btn-dark:hover {
+  background: rgb(226 201 146 / 0.1);
+  box-shadow:
+    inset 0 0 0 1px var(--brass-soft),
+    0 0 30px -10px rgb(226 201 146 / 0.5);
+}
+
+/* Tipografía de las páginas legales. */
+.legal h2 {
+  margin-top: 2.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal p,
+.legal li {
+  margin-top: 0.9rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+}
+.legal ul,
+.legal ol {
+  padding-left: 1.25rem;
+}
+.legal ul {
+  list-style: disc;
+}
+.legal ol {
+  list-style: decimal;
+}
+.legal strong {
+  color: var(--fg);
+}
+.legal a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
 }

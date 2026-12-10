@@ -1,39 +1,35 @@
-import { Assistant } from "@/components/Assistant";
-import { Header } from "@/components/Header";
-import { RevealObserver } from "@/components/RevealObserver";
 import {
   About,
+  Audiences,
   Contact,
   Faq,
   FinalCta,
-  Footer,
   Hero,
+  Marquee,
   Method,
   Services,
   Specialized,
   Stats,
   Transform,
+  Values,
 } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <Services />
-        <Transform />
-        <Method />
-        <Specialized />
-        <About />
-        <Faq />
-        <FinalCta />
-        <Contact />
-      </main>
-      <Footer />
-      <Assistant />
-      <RevealObserver />
+      <Hero />
+      <Stats />
+      <Marquee />
+      <Services />
+      <Audiences />
+      <Transform />
+      <Method />
+      <Specialized />
+      <About />
+      <Values />
+      <Faq />
+      <FinalCta />
+      <Contact />
     </>
   );
 }

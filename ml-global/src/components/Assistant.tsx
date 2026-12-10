@@ -13,7 +13,7 @@ export const OPEN_ASSISTANT_EVENT = "ml:open-assistant";
 
 const greeting: Message = {
   from: "bot",
-  text: "¡Hola! Soy el asistente de ML Global. Elige una pregunta o escríbeme la tuya.",
+  text: "Bienvenido. Soy el asistente virtual de ML Global Consultores. Seleccione una pregunta o escriba su consulta.",
 };
 
 function normalize(text: string) {
@@ -31,7 +31,7 @@ function findAnswer(question: string) {
 }
 
 function handoffLink(question: string) {
-  const text = `Hola, tengo una pregunta: ${question}`;
+  const text = `Buen día. Tengo la siguiente consulta: ${question}`;
   if (contact.whatsapp) return whatsappLink(text);
   return `mailto:${contact.email}?subject=${encodeURIComponent("Pregunta desde la web")}&body=${encodeURIComponent(text)}`;
 }
@@ -63,7 +63,7 @@ export function Assistant() {
         ? { from: "bot", text: answer }
         : {
             from: "bot",
-            text: "Esa pregunta la responde mejor nuestro equipo. Envíala y te contestamos personalmente.",
+            text: "Esta consulta la atenderá directamente nuestro equipo. Envíela y le responderemos a la mayor brevedad.",
             handoff: handoffLink(trimmed),
           },
     ]);
@@ -79,15 +79,15 @@ export function Assistant() {
         <section
           role="dialog"
           aria-label="Asistente de ML Global"
-          className="rise flex h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl shadow-navy/30 ring-1 ring-black/5"
+          className="rise flex h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl bg-surface text-fg shadow-2xl shadow-black/30 ring-1 ring-fg/10"
         >
-          <header className="flex items-center gap-3 bg-navy px-5 py-4 text-white">
+          <header className="on-dark flex items-center gap-3 bg-navy px-5 py-4 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-brass/20 text-brass-soft">
               <ChatIcon className="size-5" />
             </span>
             <div className="flex-1">
               <p className="font-semibold">Asistente ML Global</p>
-              <p className="text-xs text-white/60">Respuestas al instante</p>
+              <p className="text-xs text-white/60">Respuestas inmediatas</p>
             </div>
             <button
               type="button"
@@ -101,7 +101,7 @@ export function Assistant() {
 
           <div
             ref={listRef}
-            className="flex-1 space-y-3 overflow-y-auto bg-paper px-4 py-5"
+            className="flex-1 space-y-3 overflow-y-auto bg-page px-4 py-5"
             aria-live="polite"
           >
             {messages.map((message, i) => (
@@ -110,7 +110,7 @@ export function Assistant() {
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     message.from === "user"
                       ? "rounded-br-md bg-navy text-white"
-                      : "rounded-bl-md bg-white text-ink shadow-sm"
+                      : "rounded-bl-md bg-surface text-fg shadow-sm ring-1 ring-fg/5"
                   }`}
                 >
                   {message.text}
@@ -134,7 +134,7 @@ export function Assistant() {
                     key={faq.question}
                     type="button"
                     onClick={() => ask(faq.question)}
-                    className="rounded-full border border-navy/15 bg-white px-3 py-1.5 text-left text-xs text-ink transition hover:border-brass hover:text-navy"
+                    className="rounded-full border border-fg/15 bg-surface px-3 py-1.5 text-left text-xs text-fg transition hover:border-brass"
                   >
                     {faq.question}
                   </button>
@@ -148,17 +148,17 @@ export function Assistant() {
               e.preventDefault();
               ask(input);
             }}
-            className="flex items-center gap-2 border-t border-black/5 p-3"
+            className="flex items-center gap-2 border-t border-fg/10 p-3"
           >
             <label htmlFor="assistant-input" className="sr-only">
-              Escribe tu pregunta
+              Escriba su consulta
             </label>
             <input
               id="assistant-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Escribe tu pregunta…"
-              className="min-w-0 flex-1 rounded-full bg-paper px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brass/50"
+              placeholder="Escriba su consulta…"
+              className="min-w-0 flex-1 rounded-full bg-page px-4 py-2.5 text-sm text-fg outline-none focus:ring-2 focus:ring-brass/50"
             />
             <button
               type="submit"
@@ -175,14 +175,14 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Cerrar asistente" : "Abrir asistente de preguntas"}
+        aria-label={open ? "Cerrar asistente" : "Abrir asistente virtual"}
         className={`flex items-center gap-2 rounded-full bg-navy p-4 text-white sm:py-3.5 sm:pl-4 sm:pr-5 shadow-xl shadow-navy/30 ring-1 ring-brass/40 transition hover:bg-navy-light ${
           open ? "" : "pulse-ring"
         }`}
       >
         {open ? <CloseIcon /> : <ChatIcon className="size-5 text-brass-soft" />}
         <span className="hidden text-sm font-semibold sm:inline">
-          {open ? "Cerrar" : "¿Tienes preguntas?"}
+          {open ? "Cerrar" : "Asistente virtual"}
         </span>
       </button>
     </div>
