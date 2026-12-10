@@ -969,3 +969,18 @@ details > summary::-webkit-details-marker {
     animation: none !important;
   }
 }
+
+/* En teléfonos, los botones flotantes se ocultan mientras se ve el banner
+   para no tapar sus botones; aparecen al desplazarse. */
+.fab {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+@media (max-width: 639px) {
+  html:not(.past-hero) .fab {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+  }
+}

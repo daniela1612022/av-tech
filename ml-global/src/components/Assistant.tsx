@@ -176,7 +176,7 @@ export function Assistant() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Cerrar asistente" : "Abrir asistente virtual"}
-        className={`flex items-center gap-2 rounded-full bg-navy p-4 text-white sm:py-3.5 sm:pl-4 sm:pr-5 shadow-xl shadow-navy/30 ring-1 ring-brass/40 transition hover:bg-navy-light ${
+        className={`fab flex items-center gap-2 rounded-full bg-navy p-4 text-white sm:py-3.5 sm:pl-4 sm:pr-5 shadow-xl shadow-navy/30 ring-1 ring-brass/40 transition hover:bg-navy-light ${
           open ? "" : "pulse-ring"
         }`}
       >

@@ -7,7 +7,7 @@ export function HeroVisual() {
   return (
     <div className="hero-visual relative mx-auto w-full max-w-[30rem]" aria-hidden>
       {/* Tarjeta principal */}
-      <div className="hv-card glow-border relative rounded-3xl bg-navy-light p-5 shadow-2xl shadow-black/40 ring-1 ring-white/15 backdrop-blur-xl sm:p-6">
+      <div className="hv-card glow-border relative rounded-3xl bg-navy-light p-5 pt-8 shadow-2xl shadow-black/40 ring-1 ring-white/15 backdrop-blur-xl sm:p-6 sm:pt-10">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-brass-soft">
@@ -21,7 +21,7 @@ export function HeroVisual() {
         </div>
 
         {/* Gráfico */}
-        <div className="relative mt-5 h-36 sm:h-40">
+        <div className="relative mt-4 h-28 sm:mt-5 sm:h-40">
           <svg viewBox="0 0 320 140" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
             <defs>
               <linearGradient id="hv-area" x1="0" y1="0" x2="0" y2="1">
@@ -74,11 +74,11 @@ export function HeroVisual() {
         </div>
 
         {/* Indicadores */}
-        <div className="mt-5 grid grid-cols-3 gap-2">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5">
           {[
             { label: "Contabilidad", value: "Saneada", w: "92%" },
             { label: "Procesos", value: "Eficientes", w: "78%" },
-            { label: "Flujo de caja", value: "Proyectado", w: "85%" },
+            { label: "Caja", value: "Proyectada", w: "85%" },
           ].map((k, i) => (
             <div key={k.label} className="rounded-xl bg-white/[0.05] p-2.5 ring-1 ring-white/10">
               <p className="text-[0.6rem] uppercase tracking-wider text-white/50">{k.label}</p>
@@ -95,7 +95,7 @@ export function HeroVisual() {
       </div>
 
       {/* Insignias flotantes */}
-      <div className="hv-float-a absolute -left-3 -top-5 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-navy shadow-xl shadow-black/30 sm:-left-8">
+      <div className="hv-float-a absolute -left-1 -top-6 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 sm:-left-8 sm:-top-5 sm:gap-2.5 sm:px-3.5 sm:py-2.5 text-navy shadow-xl  shadow-black/30">
         <span className="grid size-8 place-items-center rounded-full bg-navy text-brass-soft">
           <ShieldIcon className="size-4" />
         </span>
@@ -104,7 +104,7 @@ export function HeroVisual() {
           <p className="text-xs font-bold">Obligaciones al día</p>
         </div>
       </div>
-      <div className="hv-float-b absolute -bottom-6 -right-2 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-navy shadow-xl shadow-black/30 sm:-right-8">
+      <div className="hv-float-b absolute -bottom-6 -right-1 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 sm:-right-8 sm:gap-2.5 sm:px-3.5 sm:py-2.5 text-navy shadow-xl  shadow-black/30">
         <span className="btn-gold grid size-8 place-items-center rounded-full">
           <CheckIcon className="size-4" />
         </span>

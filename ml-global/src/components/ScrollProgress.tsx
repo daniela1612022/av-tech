@@ -9,6 +9,8 @@ export function ScrollProgress() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
       if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
+      // En teléfonos, los botones flotantes aparecen al pasar el banner.
+      document.documentElement.classList.toggle("past-hero", window.scrollY > window.innerHeight * 0.55);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

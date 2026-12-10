@@ -127,36 +127,42 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/40 to-navy/50" />
       <DarkFx />
 
-      <Container className="grid w-full items-center gap-14 pb-20 pt-28 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
+      <Container className="grid w-full items-center gap-10 pb-14 pt-24 sm:gap-14 sm:pb-20 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
         <div className="max-w-2xl">
-          <p className="rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brass-soft ring-1 ring-white/15 backdrop-blur sm:text-xs">
+          <p className="rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-brass-soft ring-1 ring-white/15 backdrop-blur sm:px-3.5 sm:text-xs sm:tracking-[0.16em]">
             <span className="size-1.5 animate-pulse rounded-full bg-brass-soft" />
             Consultoría contable y financiera
           </p>
-          <h1 className="rise mt-6 text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white [animation-delay:100ms] sm:text-6xl md:text-7xl">
+          <h1 className="rise mt-5 text-[2.35rem] font-bold leading-[1.05] tracking-tight text-white [animation-delay:100ms] sm:mt-6 sm:text-6xl md:text-7xl">
             Con nuestro talento, <Accent>transformamos</Accent> empresas.
           </h1>
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-white/80 [animation-delay:200ms] md:text-xl">
+          <p className="rise mt-4 max-w-xl text-base leading-relaxed text-white/80 [animation-delay:200ms] sm:mt-6 sm:text-lg md:text-xl">
             {valueProposition.short}
           </p>
-          <div className="rise mt-9 flex flex-col gap-3 [animation-delay:300ms] sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="rise mt-7 grid gap-3 [animation-delay:300ms] sm:mt-9 sm:flex sm:flex-wrap sm:gap-4">
             <OpenBookingButton topic="Diagnóstico Flash" className="btn btn-gold btn-breathe px-7 py-4">
               Agendar Diagnóstico Flash <ArrowIcon className="btn-arrow size-5" />
             </OpenBookingButton>
-            <a href="#servicios" className="btn btn-glass px-7 py-4">
+            <a href="#servicios" className="btn btn-glass px-7 py-3.5 sm:py-4">
               Conocer servicios
             </a>
           </div>
-          <ul className="rise mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75 [animation-delay:450ms]">
+          <ul className="rise mt-7 grid grid-cols-3 gap-2 [animation-delay:450ms] sm:mt-8 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
             {valueProposition.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-2">
-                <CheckIcon className="size-4 text-brass-soft" /> {h}
+              <li
+                key={h}
+                className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/[0.06] px-2 py-3 text-center text-[0.7rem] font-medium leading-tight text-white/80 ring-1 ring-white/10 sm:flex-row sm:gap-2 sm:bg-transparent sm:p-0 sm:text-left sm:text-sm sm:ring-0"
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-brass/20 sm:size-auto sm:bg-transparent">
+                  <CheckIcon className="size-3.5 text-brass-soft sm:size-4" />
+                </span>
+                {h}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="px-3 sm:px-8 lg:px-0">
+        <div className="px-2 pt-4 sm:px-8 sm:pt-0 lg:px-0">
           <HeroVisual />
         </div>
       </Container>
