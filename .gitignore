@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Paquete descargable de la web de ML Global (se genera desde ml-global/out)
+/ml-global-sitio.zip
